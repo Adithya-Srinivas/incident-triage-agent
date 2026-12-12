@@ -1,16 +1,74 @@
+import os
 import json
-from fastapi import FastAPI, Depends, HTTPException
+import time
+import uuid
+
+import sentry_sdk
+from fastapi import FastAPI, Depends, HTTPException, Request
 from pydantic import BaseModel
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
+# Importing database also loads the .env file.
 from database import engine, redis_client, Base, get_db
 from models import Listing, Order, Payment
+from logging_setup import log_info, log_warning, log_error
+
+# ---------- Sentry ----------
+# Start Sentry before creating the app, so it can catch everything.
+# This is written for sentry-sdk 3.x.
+sentry_sdk.init(
+    dsn=os.getenv("SENTRY_DSN"),
+    environment="local",                       # later: "production"
+    release=os.getenv("APP_VERSION", "dev"),   # later: the git commit of each deploy
+    traces_sample_rate=1.0,                    # record timing for every request
+)
 
 # Create any tables that don't exist yet.
 Base.metadata.create_all(engine)
 
 app = FastAPI(title="Shopfront API")
+
+
+# ---------- Log every request ----------
+
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    """Runs around every request: gives it an ID, times it, and logs the result."""
+    request_id = uuid.uuid4().hex[:8]
+    request.state.request_id = request_id
+
+    # Put the request ID on everything Sentry records for this request:
+    # set_tag puts it on error events, set_attribute puts it on traces (SDK 3.x).
+    sentry_sdk.set_tag("request_id", request_id)
+    sentry_sdk.set_attribute("request_id", request_id)
+    
+    start = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception:
+        duration_ms = round((time.perf_counter() - start) * 1000)
+        log_error(
+            "request_failed",
+            request_id=request_id,
+            method=request.method,
+            path=request.url.path,
+            status=500,
+            duration_ms=duration_ms,
+        )
+        raise   # let FastAPI and Sentry handle the crash as normal
+
+    duration_ms = round((time.perf_counter() - start) * 1000)
+    log_info(
+        "request_finished",
+        request_id=request_id,
+        method=request.method,
+        path=request.url.path,
+        status=response.status_code,
+        duration_ms=duration_ms,
+    )
+    response.headers["X-Request-ID"] = request_id
+    return response
 
 
 # ---------- Request bodies (what the client sends us) ----------
@@ -27,7 +85,6 @@ class PaymentRequest(BaseModel):
 # ---------- Helpers ----------
 
 def listing_to_dict(listing):
-    """Turn a Listing row into a plain dictionary we can return or cache."""
     return {
         "id": listing.id,
         "title": listing.title,
@@ -47,8 +104,7 @@ def order_to_dict(order):
 
 
 def charge_card(amount_cents):
-    """Pretend payment provider. Always succeeds for now.
-    Later we'll add a switch that makes it slow or fail."""
+    """Pretend payment provider. Always succeeds for now."""
     return True
 
 
@@ -56,21 +112,20 @@ def charge_card(amount_cents):
 
 @app.get("/health")
 def health():
-    """Check that the database and Redis are both reachable."""
     database_ok = False
     try:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
         database_ok = True
     except Exception as error:
-        print("Database check failed:", error)
+        log_error("health_database_failed", error=str(error))
 
     redis_ok = False
     try:
         redis_client.ping()
         redis_ok = True
     except Exception as error:
-        print("Redis check failed:", error)
+        log_error("health_redis_failed", error=str(error))
 
     if database_ok and redis_ok:
         status = "ok"
@@ -81,21 +136,20 @@ def health():
 
 
 @app.get("/listings")
-def search_listings(search: str = "", db: Session = Depends(get_db)):
-    """Search listings by title. Results are cached in Redis for 60 seconds."""
+def search_listings(request: Request, search: str = "", db: Session = Depends(get_db)):
     cache_key = f"listings:search:{search.lower()}"
 
-    # 1. Try the cache first.
     cached = redis_client.get(cache_key)
     if cached is not None:
+        log_info("listings_cache_hit", request_id=request.state.request_id, search=search)
         return {"source": "cache", "listings": json.loads(cached)}
 
-    # 2. Not in the cache, so ask the database.
+    log_info("listings_cache_miss", request_id=request.state.request_id, search=search)
+
     query = select(Listing).where(Listing.title.ilike(f"%{search}%"))
     listings = db.scalars(query).all()
     results = [listing_to_dict(listing) for listing in listings]
 
-    # 3. Save the result in the cache for 60 seconds.
     redis_client.set(cache_key, json.dumps(results), ex=60)
 
     return {"source": "database", "listings": results}
@@ -110,29 +164,38 @@ def get_listing(listing_id: int, db: Session = Depends(get_db)):
 
 
 @app.post("/orders")
-def create_order(request: OrderRequest, db: Session = Depends(get_db)):
-    """Place an order and take the items out of stock."""
-    listing = db.get(Listing, request.listing_id)
+def create_order(request: Request, body: OrderRequest, db: Session = Depends(get_db)):
+    request_id = request.state.request_id
+
+    listing = db.get(Listing, body.listing_id)
     if listing is None:
+        log_warning("order_rejected", request_id=request_id, reason="listing_not_found",
+                    listing_id=body.listing_id)
         raise HTTPException(status_code=404, detail="Listing not found")
 
-    if request.quantity <= 0:
+    if body.quantity <= 0:
+        log_warning("order_rejected", request_id=request_id, reason="bad_quantity",
+                    quantity=body.quantity)
         raise HTTPException(status_code=400, detail="Quantity must be at least 1")
 
-    if listing.stock < request.quantity:
+    if listing.stock < body.quantity:
+        log_warning("order_rejected", request_id=request_id, reason="not_enough_stock",
+                    listing_id=listing.id, stock=listing.stock, quantity=body.quantity)
         raise HTTPException(status_code=400, detail="Not enough stock")
 
-    # Take the items out of stock and create the order.
-    listing.stock = listing.stock - request.quantity
+    listing.stock = listing.stock - body.quantity
     order = Order(
         listing_id=listing.id,
-        quantity=request.quantity,
-        total_cents=listing.price_cents * request.quantity,
+        quantity=body.quantity,
+        total_cents=listing.price_cents * body.quantity,
         status="pending",
     )
     db.add(order)
-    db.commit()        # save both changes together
-    db.refresh(order)  # reload so we get the new id
+    db.commit()
+    db.refresh(order)
+
+    log_info("order_created", request_id=request_id, order_id=order.id,
+             listing_id=listing.id, quantity=order.quantity, total_cents=order.total_cents)
 
     return order_to_dict(order)
 
@@ -146,13 +209,16 @@ def get_order(order_id: int, db: Session = Depends(get_db)):
 
 
 @app.post("/payments")
-def pay_for_order(request: PaymentRequest, db: Session = Depends(get_db)):
-    """Charge the card for an order and mark it as paid."""
-    order = db.get(Order, request.order_id)
+def pay_for_order(request: Request, body: PaymentRequest, db: Session = Depends(get_db)):
+    request_id = request.state.request_id
+
+    order = db.get(Order, body.order_id)
     if order is None:
         raise HTTPException(status_code=404, detail="Order not found")
 
     if order.status != "pending":
+        log_warning("payment_rejected", request_id=request_id, order_id=order.id,
+                    reason=f"order_already_{order.status}")
         raise HTTPException(status_code=400, detail=f"Order is already {order.status}")
 
     succeeded = charge_card(order.total_cents)
@@ -170,4 +236,20 @@ def pay_for_order(request: PaymentRequest, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(payment)
 
+    if succeeded:
+        log_info("payment_succeeded", request_id=request_id, order_id=order.id,
+                 payment_id=payment.id, amount_cents=payment.amount_cents)
+    else:
+        log_error("payment_failed", request_id=request_id, order_id=order.id,
+                  payment_id=payment.id, amount_cents=payment.amount_cents)
+
     return {"payment_id": payment.id, "status": payment.status, "order": order_to_dict(order)}
+
+
+# ---------- Test endpoint ----------
+
+@app.get("/debug/error")
+def debug_error():
+    """Crash on purpose, to check that Sentry receives errors."""
+    result = 1 / 0
+    return {"result": result}
