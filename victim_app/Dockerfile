@@ -1,6 +1,9 @@
 # Start from a small official Python image. Same version as your .venv.
 FROM python:3.12-slim
 
+# Print logs straight away instead of holding them in a buffer.
+ENV PYTHONUNBUFFERED=1
+
 # All our files go in /app inside the container.
 WORKDIR /app
 
