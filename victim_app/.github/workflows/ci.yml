@@ -1,0 +1,81 @@
+name: CI
+
+# Run on every push to main, and on pull requests.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # Start a real Postgres and Redis next to the tests, just for this run.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: shop
+          POSTGRES_PASSWORD: shop
+          POSTGRES_DB: shop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U shop -d shop"
+          --health-interval 2s
+          --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+
+    # Settings for the app during tests. No SENTRY_DSN, so nothing is sent to Sentry.
+    env:
+      DATABASE_URL: postgresql+psycopg://shop:shop@127.0.0.1:5432/shop
+      REDIS_URL: redis://127.0.0.1:6379/0
+      ADMIN_TOKEN: test-token
+
+    # Run every command inside victim_app.
+    defaults:
+      run:
+        working-directory: victim_app
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            victim_app/requirements.txt
+            victim_app/requirements-dev.txt
+
+      - name: Install packages
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest -v
+
+  build:
+    # Only build the image if the tests passed.
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the image
+        uses: docker/build-push-action@v7
+        with:
+          context: victim_app
+          push: false     # just build for now; pushing to AWS comes in Phase 5
+          tags: shopfront:${{ github.sha }}
+          build-args: |
+            APP_VERSION=${{ github.sha }}
