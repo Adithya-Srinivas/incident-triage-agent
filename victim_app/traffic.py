@@ -15,9 +15,10 @@ def do_search():
 def do_order_and_pay():
     """A customer buying one item and paying for it."""
     listing_id = random.randint(1, 10)
+    quantity = random.randint(1, 6)   # customers buy between 1 and 6 items
     order_response = requests.post(
         f"{BASE_URL}/orders",
-        json={"listing_id": listing_id, "quantity": 1},
+        json={"listing_id": listing_id, "quantity": quantity},
         timeout=15,
     )
     # If the order failed (for example, out of stock), stop here.
