@@ -2,7 +2,7 @@ import random
 import time
 import requests
 
-BASE_URL = "http://localhost:8000"
+BASE_URL = "http://127.0.0.1:8000"
 SEARCH_WORDS = ["chair", "table", "lamp", "desk", "stool", "shelf", "bean", "bed"]
 
 

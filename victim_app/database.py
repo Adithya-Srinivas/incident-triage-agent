@@ -18,8 +18,14 @@ SessionLocal = sessionmaker(bind=engine)
 
 # Connection to Redis.
 # decode_responses=True means we get normal strings back, not bytes.
-redis_client = redis.Redis.from_url(os.getenv("REDIS_URL"), decode_responses=True)
-
+# socket_connect_timeout: give up connecting after 1 second.
+# socket_timeout: give up waiting for an answer after 1 second.
+redis_client = redis.Redis.from_url(
+    os.getenv("REDIS_URL"),
+    decode_responses=True,
+    socket_connect_timeout=1,
+    socket_timeout=1,
+)
 
 # Every table class in models.py inherits from this.
 class Base(DeclarativeBase):
