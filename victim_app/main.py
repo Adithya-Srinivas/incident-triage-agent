@@ -129,15 +129,6 @@ def check_admin_token(x_admin_token: str = Header(default="")):
     if x_admin_token != os.getenv("ADMIN_TOKEN"):
         raise HTTPException(status_code=403, detail="Wrong admin token")
 
-# Bulk discount: buy more, save more.
-# Maps "how many items" to "percent off".
-BULK_DISCOUNTS = {
-    1: 0,
-    2: 0,
-    3: 5,
-    4: 10,
-}
-
 
 # ---------- Endpoints ----------
 
@@ -219,16 +210,11 @@ def create_order(request: Request, body: OrderRequest, db: Session = Depends(get
                     listing_id=listing.id, stock=listing.stock, quantity=body.quantity)
         raise HTTPException(status_code=400, detail="Not enough stock")
 
-    # Work out the price, with the bulk discount.
-    full_price_cents = listing.price_cents * body.quantity
-    discount_percent = BULK_DISCOUNTS[body.quantity]
-    total_cents = full_price_cents - (full_price_cents * discount_percent // 100)
-
     listing.stock = listing.stock - body.quantity
     order = Order(
         listing_id=listing.id,
         quantity=body.quantity,
-        total_cents=total_cents,
+        total_cents=listing.price_cents * body.quantity,
         status="pending",
     )
     db.add(order)
@@ -236,10 +222,10 @@ def create_order(request: Request, body: OrderRequest, db: Session = Depends(get
     db.refresh(order)
 
     log_info("order_created", request_id=request_id, order_id=order.id,
-             listing_id=listing.id, quantity=order.quantity, total_cents=order.total_cents,
-             discount_percent=discount_percent)
+             listing_id=listing.id, quantity=order.quantity, total_cents=order.total_cents)
 
     return order_to_dict(order)
+
 
 @app.get("/orders/{order_id}")
 def get_order(order_id: int, db: Session = Depends(get_db)):

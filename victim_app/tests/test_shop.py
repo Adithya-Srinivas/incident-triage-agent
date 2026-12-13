@@ -75,10 +75,3 @@ def test_search_uses_cache_the_second_time():
 
     second = client.get("/listings", params={"search": unique_word})
     assert second.json()["source"] == "cache"
-
-def test_bulk_discount_for_three_items():
-    listing_id, _ = make_listing(stock=10, price_cents=1000)
-
-    response = client.post("/orders", json={"listing_id": listing_id, "quantity": 3})
-    assert response.status_code == 200
-    assert response.json()["total_cents"] == 2850   # $30.00 minus 5%
