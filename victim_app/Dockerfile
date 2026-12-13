@@ -20,4 +20,4 @@ ARG APP_VERSION=dev
 ENV APP_VERSION=$APP_VERSION
 
 # Start the app. 0.0.0.0 means "accept connections from outside the container".
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
