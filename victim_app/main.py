@@ -4,7 +4,7 @@ import time
 import uuid
 
 import sentry_sdk
-from fastapi import FastAPI, Depends, HTTPException, Request
+from fastapi import FastAPI, Depends, HTTPException, Request, Header
 from pydantic import BaseModel
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from database import engine, redis_client, Base, get_db
 from models import Listing, Order, Payment
 from logging_setup import log_info, log_warning, log_error
+from break_switches import SWITCHES, is_on, set_switch
 
 # ---------- Sentry ----------
 # Start Sentry before creating the app, so it can catch everything.
@@ -42,7 +43,7 @@ async def log_requests(request: Request, call_next):
     # set_tag puts it on error events, set_attribute puts it on traces (SDK 3.x).
     sentry_sdk.set_tag("request_id", request_id)
     sentry_sdk.set_attribute("request_id", request_id)
-    
+
     start = time.perf_counter()
     try:
         response = await call_next(request)
@@ -82,6 +83,10 @@ class PaymentRequest(BaseModel):
     order_id: int
 
 
+class SwitchRequest(BaseModel):
+    on: bool
+
+
 # ---------- Helpers ----------
 
 def listing_to_dict(listing):
@@ -103,9 +108,26 @@ def order_to_dict(order):
     }
 
 
+class PaymentProviderError(Exception):
+    """The (pretend) payment provider failed."""
+    pass
+
+
 def charge_card(amount_cents):
-    """Pretend payment provider. Always succeeds for now."""
+    """Pretend payment provider. Break switches can make it fail or go slow."""
+    if is_on("payment_provider_down"):
+        raise PaymentProviderError("Payment provider returned 503 Service Unavailable")
+
+    if is_on("slow_payments"):
+        time.sleep(8)   # pretend the provider is taking ages to answer
+
     return True
+
+
+def check_admin_token(x_admin_token: str = Header(default="")):
+    """Only allow the request if the X-Admin-Token header matches ADMIN_TOKEN in .env."""
+    if x_admin_token != os.getenv("ADMIN_TOKEN"):
+        raise HTTPException(status_code=403, detail="Wrong admin token")
 
 
 # ---------- Endpoints ----------
@@ -145,6 +167,11 @@ def search_listings(request: Request, search: str = "", db: Session = Depends(ge
         return {"source": "cache", "listings": json.loads(cached)}
 
     log_info("listings_cache_miss", request_id=request.state.request_id, search=search)
+
+    # Break switch: pretend the search query is slow (like a missing index).
+    # pg_sleep(3) makes Postgres itself wait 3 seconds, so it looks like a real slow query.
+    if is_on("slow_search"):
+        db.execute(text("SELECT pg_sleep(3)"))
 
     query = select(Listing).where(Listing.title.ilike(f"%{search}%"))
     listings = db.scalars(query).all()
@@ -244,6 +271,26 @@ def pay_for_order(request: Request, body: PaymentRequest, db: Session = Depends(
                   payment_id=payment.id, amount_cents=payment.amount_cents)
 
     return {"payment_id": payment.id, "status": payment.status, "order": order_to_dict(order)}
+
+
+# ---------- Admin: break switches ----------
+
+@app.get("/admin/switches", dependencies=[Depends(check_admin_token)])
+def list_switches():
+    """See which break switches are on."""
+    return SWITCHES
+
+
+@app.post("/admin/switches/{name}", dependencies=[Depends(check_admin_token)])
+def change_switch(request: Request, name: str, body: SwitchRequest):
+    """Turn one break switch on or off."""
+    found = set_switch(name, body.on)
+    if not found:
+        raise HTTPException(status_code=404, detail=f"No switch called {name}")
+
+    log_warning("break_switch_changed", request_id=request.state.request_id,
+                switch=name, on=body.on)
+    return SWITCHES
 
 
 # ---------- Test endpoint ----------
