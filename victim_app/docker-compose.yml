@@ -7,8 +7,34 @@ services:
       POSTGRES_DB: shop
     ports:
       - "5433:5432"
+    # Lets other services wait until Postgres is really ready.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop -d shop"]
+      interval: 2s
+      retries: 10
 
   redis:
     image: redis:7
     ports:
       - "6380:6379"
+
+  app:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    # Secrets like SENTRY_DSN and ADMIN_TOKEN come from .env.
+    env_file: .env
+    # These override .env. Inside Docker, the app reaches the other
+    # containers by their service names, on their normal inside ports.
+    environment:
+      DATABASE_URL: postgresql+psycopg://shop:shop@postgres:5432/shop
+      REDIS_URL: redis://redis:6379/0
+      APP_VERSION: ${APP_VERSION:-dev}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
