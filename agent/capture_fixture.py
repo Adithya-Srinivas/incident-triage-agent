@@ -72,9 +72,12 @@ def capture_logs(minutes, folder):
         # Keep only our JSON log lines (skip uvicorn's startup text).
         if not line.startswith("{"):
             continue
-        # Hide break switch lines. A real incident has no "secret switch"
-        # telling you the answer, so the agent shouldn't see them either.
+        # Hide break switch activity (the switch event and the admin request).
+        # A real incident has no "secret switch" telling you the answer,
+        # so the agent shouldn't see them either.
         if "break_switch_changed" in line:
+            continue
+        if "/admin/" in line:
             continue
         kept.append(line)
 
