@@ -21,8 +21,6 @@ services:
   app:
     build:
       context: .
-      args:
-        APP_VERSION: ${APP_VERSION:-dev}
     # Secrets like SENTRY_DSN and ADMIN_TOKEN come from .env.
     env_file: .env
     # These override .env. Inside Docker, the app reaches the other
