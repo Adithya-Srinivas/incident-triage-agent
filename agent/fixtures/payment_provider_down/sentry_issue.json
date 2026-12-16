@@ -1,0 +1,521 @@
+{
+  "id": "7902511499",
+  "shareId": null,
+  "shortId": "INCIDENT-TRIAGE-AGENT-6",
+  "title": "PaymentProviderError: Payment provider returned 503 Service Unavailable",
+  "culprit": "/payments",
+  "permalink": "https://personal-loq.sentry.io/issues/7902511499/",
+  "logger": null,
+  "level": "error",
+  "status": "unresolved",
+  "statusDetails": {},
+  "substatus": "escalating",
+  "isPublic": false,
+  "platform": "python",
+  "project": {
+    "id": "4512586895196160",
+    "name": "incident-triage-agent",
+    "slug": "incident-triage-agent",
+    "platform": "python-fastapi"
+  },
+  "type": "error",
+  "metadata": {
+    "value": "Payment provider returned 503 Service Unavailable",
+    "type": "PaymentProviderError",
+    "synthetic": false,
+    "filename": "main.py",
+    "function": "charge_card",
+    "in_app_frame_mix": "mixed",
+    "sdk": {
+      "name": "sentry.python.fastapi",
+      "name_normalized": "sentry.python"
+    },
+    "initial_priority": 75,
+    "title": null
+  },
+  "numComments": 0,
+  "assignedTo": null,
+  "isBookmarked": false,
+  "isSubscribed": false,
+  "subscriptionDetails": null,
+  "hasSeen": true,
+  "annotations": [],
+  "issueType": "error",
+  "issueCategory": "error",
+  "priority": "high",
+  "priorityLockedAt": null,
+  "seerFixabilityScore": null,
+  "seerAutofixLastTriggered": null,
+  "seerExplorerAutofixLastTriggered": null,
+  "isUnhandled": true,
+  "count": "38",
+  "userCount": 1,
+  "firstSeen": "2026-12-16T08:52:33.638937Z",
+  "lastSeen": "2026-12-16T08:54:34Z",
+  "firstRelease": {
+    "id": 2147330293,
+    "version": "dev",
+    "status": "open",
+    "shortVersion": "dev",
+    "versionInfo": {
+      "package": null,
+      "version": {
+        "raw": "dev"
+      },
+      "description": "dev",
+      "buildHash": null
+    },
+    "ref": null,
+    "url": null,
+    "dateReleased": null,
+    "dateCreated": "2026-12-12T05:12:25.559953Z",
+    "data": {},
+    "newGroups": 6,
+    "owner": null,
+    "commitCount": 0,
+    "lastCommit": null,
+    "deployCount": 0,
+    "lastDeploy": null,
+    "authors": [],
+    "projects": [
+      {
+        "id": 4512586895196160,
+        "slug": "incident-triage-agent",
+        "name": "incident-triage-agent",
+        "newGroups": 6,
+        "platform": "python-fastapi",
+        "platforms": [],
+        "hasHealthData": false
+      }
+    ],
+    "firstEvent": "2026-12-12T05:13:00Z",
+    "lastEvent": "2026-12-16T08:54:34Z",
+    "currentProjectMeta": {},
+    "userAgent": null
+  },
+  "lastRelease": {
+    "id": 2147330293,
+    "version": "dev",
+    "status": "open",
+    "shortVersion": "dev",
+    "versionInfo": {
+      "package": null,
+      "version": {
+        "raw": "dev"
+      },
+      "description": "dev",
+      "buildHash": null
+    },
+    "ref": null,
+    "url": null,
+    "dateReleased": null,
+    "dateCreated": "2026-12-12T05:12:25.559953Z",
+    "data": {},
+    "newGroups": 6,
+    "owner": null,
+    "commitCount": 0,
+    "lastCommit": null,
+    "deployCount": 0,
+    "lastDeploy": null,
+    "authors": [],
+    "projects": [
+      {
+        "id": 4512586895196160,
+        "slug": "incident-triage-agent",
+        "name": "incident-triage-agent",
+        "newGroups": 6,
+        "platform": "python-fastapi",
+        "platforms": [],
+        "hasHealthData": false
+      }
+    ],
+    "firstEvent": "2026-12-12T05:13:00Z",
+    "lastEvent": "2026-12-16T08:54:34Z",
+    "currentProjectMeta": {},
+    "userAgent": null
+  },
+  "tags": [
+    {
+      "key": "browser",
+      "name": "Browser",
+      "totalValues": 36
+    },
+    {
+      "key": "browser.name",
+      "name": "Browser.Name",
+      "totalValues": 36
+    },
+    {
+      "key": "environment",
+      "name": "Environment",
+      "totalValues": 36
+    },
+    {
+      "key": "handled",
+      "name": "Handled",
+      "totalValues": 36
+    },
+    {
+      "key": "interface_type",
+      "name": "Interface Type",
+      "totalValues": 36
+    },
+    {
+      "key": "level",
+      "name": "Level",
+      "totalValues": 36
+    },
+    {
+      "key": "mechanism",
+      "name": "Mechanism",
+      "totalValues": 36
+    },
+    {
+      "key": "release",
+      "name": "Release",
+      "totalValues": 36
+    },
+    {
+      "key": "request_id",
+      "name": "Request Id",
+      "totalValues": 36
+    },
+    {
+      "key": "runtime",
+      "name": "Runtime",
+      "totalValues": 36
+    },
+    {
+      "key": "runtime.name",
+      "name": "Runtime.Name",
+      "totalValues": 36
+    },
+    {
+      "key": "server_name",
+      "name": "Server",
+      "totalValues": 36
+    },
+    {
+      "key": "transaction",
+      "name": "Transaction",
+      "totalValues": 36
+    },
+    {
+      "key": "url",
+      "name": "URL",
+      "totalValues": 36
+    },
+    {
+      "key": "user",
+      "name": "User",
+      "totalValues": 36
+    }
+  ],
+  "activity": [
+    {
+      "id": "1607628245",
+      "commentId": null,
+      "type": "set_escalating",
+      "user": null,
+      "sentry_app": null,
+      "data": {
+        "event_id": "d749ec195b264c11b5ad83a7598e62c7",
+        "forecast": null,
+        "expired_snooze": null
+      },
+      "source": "system",
+      "dateCreated": "2026-12-16T08:53:09.804339Z"
+    },
+    {
+      "id": "1607627279",
+      "commentId": null,
+      "user": null,
+      "sentry_app": null,
+      "type": "first_seen",
+      "source": "system",
+      "data": {
+        "priority": "high"
+      },
+      "dateCreated": "2026-12-16T08:52:33.638937Z"
+    }
+  ],
+  "seenBy": [
+    {
+      "id": "5272059",
+      "name": "adithyasrinivas493@gmail.com",
+      "username": "adithyasrinivas493@gmail.com",
+      "email": "adithyasrinivas493@gmail.com",
+      "avatarUrl": "https://gravatar.com/avatar/06cab9a15d676dee747de5f9fcb97a38afad932ffa36ff6471a99eb3f00ab8e6?s=32&d=mm",
+      "isActive": true,
+      "isSuspended": false,
+      "hasPasswordAuth": false,
+      "isManaged": false,
+      "dateJoined": "2026-12-12T04:57:25.504218Z",
+      "lastLogin": "2026-12-12T04:57:28.781321Z",
+      "has2fa": false,
+      "lastActive": "2026-12-16T08:53:45.492021Z",
+      "isSuperuser": false,
+      "isStaff": false,
+      "emails": [
+        {
+          "id": "5487187",
+          "email": "adithyasrinivas493@gmail.com",
+          "is_verified": true
+        }
+      ],
+      "experiments": {},
+      "options": {
+        "theme": "system",
+        "themeVariantDark": "default",
+        "language": "en",
+        "stacktraceOrder": -1,
+        "defaultIssueEvent": "recommended",
+        "timezone": "UTC",
+        "clock24Hours": false,
+        "prefersIssueDetailsStreamlinedUI": null
+      },
+      "flags": {
+        "newsletter_consent_prompt": false
+      },
+      "avatar": {
+        "avatarType": "letter_avatar",
+        "avatarUuid": null,
+        "avatarUrl": null
+      },
+      "identities": [],
+      "lastSeen": "2026-12-16T08:54:15.465093Z"
+    }
+  ],
+  "participants": [],
+  "userReportCount": 0,
+  "stats": {
+    "24h": [
+      [
+        1797321600,
+        0
+      ],
+      [
+        1797325200,
+        0
+      ],
+      [
+        1797328800,
+        0
+      ],
+      [
+        1797332400,
+        0
+      ],
+      [
+        1797336000,
+        0
+      ],
+      [
+        1797339600,
+        0
+      ],
+      [
+        1797343200,
+        0
+      ],
+      [
+        1797346800,
+        0
+      ],
+      [
+        1797350400,
+        0
+      ],
+      [
+        1797354000,
+        0
+      ],
+      [
+        1797357600,
+        0
+      ],
+      [
+        1797361200,
+        0
+      ],
+      [
+        1797364800,
+        0
+      ],
+      [
+        1797368400,
+        0
+      ],
+      [
+        1797372000,
+        0
+      ],
+      [
+        1797375600,
+        0
+      ],
+      [
+        1797379200,
+        0
+      ],
+      [
+        1797382800,
+        0
+      ],
+      [
+        1797386400,
+        0
+      ],
+      [
+        1797390000,
+        0
+      ],
+      [
+        1797393600,
+        0
+      ],
+      [
+        1797397200,
+        0
+      ],
+      [
+        1797400800,
+        0
+      ],
+      [
+        1797404400,
+        0
+      ],
+      [
+        1797408000,
+        36
+      ]
+    ],
+    "30d": [
+      [
+        1794787200,
+        0
+      ],
+      [
+        1794873600,
+        0
+      ],
+      [
+        1794960000,
+        0
+      ],
+      [
+        1795046400,
+        0
+      ],
+      [
+        1795132800,
+        0
+      ],
+      [
+        1795219200,
+        0
+      ],
+      [
+        1795305600,
+        0
+      ],
+      [
+        1795392000,
+        0
+      ],
+      [
+        1795478400,
+        0
+      ],
+      [
+        1795564800,
+        0
+      ],
+      [
+        1795651200,
+        0
+      ],
+      [
+        1795737600,
+        0
+      ],
+      [
+        1795824000,
+        0
+      ],
+      [
+        1795910400,
+        0
+      ],
+      [
+        1795996800,
+        0
+      ],
+      [
+        1796083200,
+        0
+      ],
+      [
+        1796169600,
+        0
+      ],
+      [
+        1796256000,
+        0
+      ],
+      [
+        1796342400,
+        0
+      ],
+      [
+        1796428800,
+        0
+      ],
+      [
+        1796515200,
+        0
+      ],
+      [
+        1796601600,
+        0
+      ],
+      [
+        1796688000,
+        0
+      ],
+      [
+        1796774400,
+        0
+      ],
+      [
+        1796860800,
+        0
+      ],
+      [
+        1796947200,
+        0
+      ],
+      [
+        1797033600,
+        0
+      ],
+      [
+        1797120000,
+        0
+      ],
+      [
+        1797206400,
+        0
+      ],
+      [
+        1797292800,
+        0
+      ],
+      [
+        1797379200,
+        36
+      ]
+    ]
+  }
+}
