@@ -21,6 +21,9 @@ services:
   app:
     build:
       context: .
+      args:
+        # Bakes the git commit into the image. deploy.py sets APP_VERSION.
+        APP_VERSION: ${APP_VERSION:-dev}
     # Secrets like SENTRY_DSN and ADMIN_TOKEN come from .env.
     env_file: .env
     # These override .env. Inside Docker, the app reaches the other
@@ -28,7 +31,6 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://shop:shop@postgres:5432/shop
       REDIS_URL: redis://redis:6379/0
-      APP_VERSION: ${APP_VERSION:-dev}
     ports:
       - "8000:8000"
     depends_on:
