@@ -120,6 +120,22 @@ def check_admin_token(x_admin_token: str = Header(default="")):
         raise HTTPException(status_code=403, detail="Wrong admin token")
 
 
+# Sales tax by product type, in percent.
+TAX_RATES = {
+    "chair": 10,
+    "table": 10,
+    "desk": 10,
+    "lamp": 10,
+}
+
+
+def tax_rate_for(title):
+    """Find the tax rate for a product from the words in its title."""
+    for word, rate in TAX_RATES.items():
+        if word in title.lower():
+            return rate
+
+
 # ---------- Endpoints ----------
 
 @app.get("/health")
@@ -207,11 +223,16 @@ def create_order(request: Request, body: OrderRequest, db: Session = Depends(get
                     listing_id=listing.id, stock=listing.stock, quantity=body.quantity)
         raise HTTPException(status_code=400, detail="Not enough stock")
 
+    # Work out the total, with sales tax.
+    subtotal_cents = listing.price_cents * body.quantity
+    tax_percent = tax_rate_for(listing.title)
+    total_cents = subtotal_cents + (subtotal_cents * tax_percent // 100)
+
     listing.stock = listing.stock - body.quantity
     order = Order(
         listing_id=listing.id,
         quantity=body.quantity,
-        total_cents=listing.price_cents * body.quantity,
+        total_cents=total_cents,
         status="pending",
     )
     db.add(order)
