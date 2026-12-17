@@ -21,18 +21,39 @@ if uncommitted:
 # 2. Find the current commit, in short form (like a1b2c3d).
 commit = run(["git", "rev-parse", "--short", "HEAD"])
 message = run(["git", "log", "-1", "--pretty=%s"])
-print(f"Deploying commit {commit}: {message}")
 
-# 3. Rebuild and restart only the app container, with APP_VERSION set to the commit.
+# 3. Find the last deployed commit, from our deploy history.
+last_deployed = None
+if os.path.exists("deploys.log"):
+    with open("deploys.log") as file:
+        lines = [line for line in file.read().splitlines() if line.strip()]
+    if lines:
+        last_deployed = json.loads(lines[-1])["commit"]
+
+# 4. List every commit since the last deploy that changed the shop ("." = this folder).
+#    A deploy ships ALL of them, not just the newest commit.
+shop_changes = []
+if last_deployed:
+    log_output = run(["git", "log", "--pretty=%h|%s", f"{last_deployed}..HEAD", "--", "."])
+    for line in log_output.splitlines():
+        change_commit, change_message = line.split("|", 1)
+        shop_changes.append({"commit": change_commit, "message": change_message})
+
+print(f"Deploying commit {commit}: {message}")
+for change in shop_changes:
+    print(f"  ships shop change {change['commit']}: {change['message']}")
+
+# 5. Rebuild and restart only the app container, with APP_VERSION set to the commit.
 environment = os.environ.copy()
 environment["APP_VERSION"] = commit
 subprocess.run(["docker", "compose", "up", "-d", "--build", "app"], env=environment, check=True)
 
-# 4. Write down the deploy, so we have a history of what went out and when.
+# 6. Write down the deploy, including every shop change it shipped.
 record = {
     "time": datetime.now(timezone.utc).isoformat(),
     "commit": commit,
     "message": message,
+    "shop_changes": shop_changes,
 }
 with open("deploys.log", "a") as file:
     file.write(json.dumps(record) + "\n")
