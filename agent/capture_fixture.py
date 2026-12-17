@@ -13,7 +13,8 @@ from dotenv import load_dotenv
 # Commits that only exist to build the break switches. A real incident has no
 # such commits, so they are left out of the deploy history and commit list.
 HIDDEN_COMMITS = {
-    "PUT-THE-SLOW-SEARCH-COMMIT-ID-HERE",
+    "a51c345",   # moved the fake payment provider into its own file
+    "5684a8b",   # moved the slow_search switch into the database layer
 }
 
 # Files that only exist to fake problems. Their changes are cut out of every diff.

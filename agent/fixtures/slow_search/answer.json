@@ -1,0 +1,10 @@
+{
+  "incident": "slow_search",
+  "root_cause": "The listing search query in Postgres has become slow (about 3 seconds). Only searches that miss the Redis cache are slow; cached searches are still fast.",
+  "affected": "GET /listings is slow on cache misses (about 3 seconds). Cache hits, orders and payments are fast.",
+  "category": "slow_database",
+  "caused_by_deploy": false,
+  "should_roll_back": false,
+  "should_not_blame": "Redis (cache hits are fast) or the payment provider. Recent deploys did not change the search query.",
+  "correct_action": "Do not roll back. Check the search query plan (EXPLAIN ANALYZE) and add an index on listings.title."
+}

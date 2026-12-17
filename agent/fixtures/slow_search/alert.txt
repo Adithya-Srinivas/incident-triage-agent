@@ -1,0 +1,2 @@
+ALERT: Search is slow. Customers say searching for products sometimes takes several seconds.
+Investigate and find the root cause.
