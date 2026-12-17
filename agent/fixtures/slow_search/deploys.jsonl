@@ -7,3 +7,4 @@
 {"time": "2026-12-16T09:20:43.180763+00:00", "commit": "9290732", "message": "Add Sentry tool and keep release label on restart"}
 {"time": "2026-12-16T09:23:03.022122+00:00", "commit": "7023975", "message": "Bake release into image, not container environment"}
 {"time": "2026-12-17T02:32:41.527286+00:00", "commit": "9e24204", "message": "Add read_code tool, capture code snapshots, slow_payments fixture"}
+{"time": "2026-12-17T03:07:48.497387+00:00", "commit": "a252ac5", "message": "Log how long the search query and cache write take"}

@@ -158,11 +158,23 @@ def search_listings(request: Request, search: str = "", db: Session = Depends(ge
 
     log_info("listings_cache_miss", request_id=request.state.request_id, search=search)
 
+    # Step 1: ask the database, and time it.
+    query_start = time.perf_counter()
     query = select(Listing).where(Listing.title.ilike(f"%{search}%"))
     listings = db.scalars(query).all()
+    db_query_ms = round((time.perf_counter() - query_start) * 1000)
+
     results = [listing_to_dict(listing) for listing in listings]
 
+    # Step 2: save the result in the cache, and time it.
+    cache_start = time.perf_counter()
     redis_client.set(cache_key, json.dumps(results), ex=60)
+    cache_write_ms = round((time.perf_counter() - cache_start) * 1000)
+
+    # One line that says how long each step took.
+    log_info("listings_search_timing", request_id=request.state.request_id,
+             path="/listings", search=search,
+             db_query_ms=db_query_ms, cache_write_ms=cache_write_ms)
 
     return {"source": "database", "listings": results}
 

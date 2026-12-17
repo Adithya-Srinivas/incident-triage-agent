@@ -1,5 +1,11 @@
 [
   {
+    "commit": "a252ac5",
+    "time": "2026-12-17T13:07:35+10:00",
+    "message": "Log how long the search query and cache write take",
+    "diff": "diff --git a/victim_app/main.py b/victim_app/main.py\nindex 1ee08c6..7d844cc 100644\n--- a/victim_app/main.py\n+++ b/victim_app/main.py\n@@ -158,11 +158,23 @@ def search_listings(request: Request, search: str = \"\", db: Session = Depends(ge\n \n     log_info(\"listings_cache_miss\", request_id=request.state.request_id, search=search)\n \n+    # Step 1: ask the database, and time it.\n+    query_start = time.perf_counter()\n     query = select(Listing).where(Listing.title.ilike(f\"%{search}%\"))\n     listings = db.scalars(query).all()\n+    db_query_ms = round((time.perf_counter() - query_start) * 1000)\n+\n     results = [listing_to_dict(listing) for listing in listings]\n \n+    # Step 2: save the result in the cache, and time it.\n+    cache_start = time.perf_counter()\n     redis_client.set(cache_key, json.dumps(results), ex=60)\n+    cache_write_ms = round((time.perf_counter() - cache_start) * 1000)\n+\n+    # One line that says how long each step took.\n+    log_info(\"listings_search_timing\", request_id=request.state.request_id,\n+             path=\"/listings\", search=search,\n+             db_query_ms=db_query_ms, cache_write_ms=cache_write_ms)\n \n     return {\"source\": \"database\", \"listings\": results}\n \n"
+  },
+  {
     "commit": "7023975",
     "time": "2026-12-16T19:22:51+10:00",
     "message": "Bake release into image, not container environment",
@@ -22,11 +28,5 @@
     "time": "2026-12-13T21:07:48+10:00",
     "message": "Ignore deploys.log",
     "diff": "diff --git a/victim_app/.gitignore b/victim_app/.gitignore\nindex 9f545de..207e2fd 100644\n--- a/victim_app/.gitignore\n+++ b/victim_app/.gitignore\n@@ -1,3 +1,4 @@\n .venv/\n .env\n-__pycache__/\n\\ No newline at end of file\n+__pycache__/\n+deploys.log\n\\ No newline at end of file\n"
-  },
-  {
-    "commit": "37f8804",
-    "time": "2026-12-13T21:06:34+10:00",
-    "message": "Stop tracking deploys.log",
-    "diff": "diff --git a/victim_app/deploys.log b/victim_app/deploys.log\ndeleted file mode 100644\nindex 24fdaf3..0000000\n--- a/victim_app/deploys.log\n+++ /dev/null\n@@ -1,3 +0,0 @@\n-{\"time\": \"2026-12-13T01:45:05.687013+00:00\", \"commit\": \"e2e8956\", \"message\": \"Run the app in Docker with a deploy script\"}\n-{\"time\": \"2026-12-13T10:27:22.149890+00:00\", \"commit\": \"4220835\", \"message\": \"Print container logs without buffering\"}\n-{\"time\": \"2026-12-13T10:30:19.060698+00:00\", \"commit\": \"14c8502\", \"message\": \"Turn off uvicorn access log, JSON request logs cover it\"}\n"
   }
 ]
