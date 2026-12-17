@@ -1,4 +1,5 @@
-from tools import get_sentry_error
+from tools import search_logs
 
-# Call the tool directly, the same way the agent will.
-print(get_sentry_error.invoke({}))
+print(search_logs.invoke({"path": "/payments", "errors_only": True, "limit": 3}))
+print("-----")
+print(search_logs.invoke({"request_id": "c45750c0"}))

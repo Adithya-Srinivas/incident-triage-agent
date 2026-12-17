@@ -1,7 +1,7 @@
 import os
 import json
 from pathlib import Path
-
+from datetime import datetime, timezone
 from langchain.tools import tool
 
 # Which fixture (saved incident) the tools read from.
@@ -19,6 +19,10 @@ def read_json(file_name):
     with open(path, encoding="utf-8") as file:
         return json.load(file)
 
+def to_utc(time_text):
+    """Turn any ISO time (with any time zone) into UTC, like 2026-12-13T10:58:00."""
+    time = datetime.fromisoformat(time_text)
+    return time.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
 
 @tool
 def get_sentry_error() -> str:
@@ -66,4 +70,114 @@ def get_sentry_error() -> str:
                     f"  {frame['filename']} line {frame['lineNo']}, in {frame['function']}: {code_line}"
                 )
 
+    return "\n".join(lines)
+
+def read_logs():
+    """Read every log line from the fixture into a list of dictionaries."""
+    logs = []
+    with open(FIXTURE_DIR / "app_logs.jsonl", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if line:
+                logs.append(json.loads(line))
+    return logs
+
+@tool
+def get_traffic_summary() -> str:
+    """Summarise traffic minute by minute for each endpoint: number of requests,
+    number of errors (status 500 or above), and average and slowest response times.
+
+    Use this to see WHEN a problem started and WHICH endpoints are affected.
+    """
+    # Group requests by (minute, endpoint).
+    groups = {}
+    for log in read_logs():
+        # Only the lines that describe a finished or failed request.
+        if log["message"] not in ("request_finished", "request_failed"):
+            continue
+
+        minute = log["time"][:16]          # "2026-12-16T08:52" (drop the seconds)
+        key = (minute, log["path"])
+
+        if key not in groups:
+            groups[key] = {"requests": 0, "errors": 0, "durations": []}
+
+        group = groups[key]
+        group["requests"] += 1
+        if log["status"] >= 500:
+            group["errors"] += 1
+        group["durations"].append(log["duration_ms"])
+
+    # Turn the groups into a simple table, in time order.
+    lines = ["minute (UTC) | endpoint | requests | errors | average ms | slowest ms"]
+    for minute, path in sorted(groups):
+        group = groups[(minute, path)]
+        average = round(sum(group["durations"]) / len(group["durations"]))
+        slowest = max(group["durations"])
+        lines.append(
+            f"{minute} | {path} | {group['requests']} | {group['errors']} | {average} | {slowest}"
+        )
+
+    return "\n".join(lines)
+
+@tool
+def list_recent_deploys() -> str:
+    """List the most recent deploys of the shop: when each happened, which commit, and its message.
+
+    Use this to check whether a deploy happened shortly before the problem started.
+    """
+    path = FIXTURE_DIR / "deploys.jsonl"
+    if not path.exists():
+        return "No deploy history available."
+
+    deploys = []
+    with open(path, encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if line:
+                deploys.append(json.loads(line))
+
+    # Newest first, and only the last 5 (older deploys rarely matter).
+    deploys.reverse()
+    lines = ["time (UTC) | commit | message"]
+    for deploy in deploys[:5]:
+        lines.append(f"{deploy['time'][:19]} | {deploy['commit']} | {deploy['message']}")
+
+    return "\n".join(lines)
+
+@tool(parse_docstring=True)
+def search_logs(
+    path: str = "",
+    request_id: str = "",
+    errors_only: bool = False,
+    limit: int = 20,
+) -> str:
+    """Search the app's log lines. Every filter is optional, and they can be combined.
+
+    Use this to zoom in after get_traffic_summary, or to follow one request
+    using the request_id from the Sentry error.
+
+    Args:
+        path: Only lines for this endpoint, for example /payments.
+        request_id: Only lines for this one request, for example c45750c0.
+        errors_only: If true, only lines with status 500 or above.
+        limit: The most lines to return (default 20).
+    """
+    matches = []
+    for log in read_logs():
+        if path and log.get("path") != path:
+            continue
+        if request_id and log.get("request_id") != request_id:
+            continue
+        if errors_only and log.get("status", 0) < 500:
+            continue
+        matches.append(log)
+
+    if not matches:
+        return "No log lines matched."
+
+    # Say how many matched in total, then show only the first few.
+    lines = [f"{len(matches)} lines matched. Showing the first {min(limit, len(matches))}:"]
+    for log in matches[:limit]:
+        lines.append(json.dumps(log))
     return "\n".join(lines)
