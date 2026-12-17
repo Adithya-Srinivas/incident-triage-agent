@@ -8,6 +8,21 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
+
+# ---------- Test setup the agent must never see ----------
+# Commits that only exist to build the break switches. A real incident has no
+# such commits, so they are left out of the deploy history and commit list.
+HIDDEN_COMMITS = {
+    "PUT-THE-SLOW-SEARCH-COMMIT-ID-HERE",
+}
+
+# Files that only exist to fake problems. Their changes are cut out of every diff.
+HIDDEN_FILES = [
+    ":(exclude)victim_app/break_switches.py",
+    ":(exclude)victim_app/payment_provider.py",
+]
+
+
 # ---------- Folders ----------
 AGENT_DIR = Path(__file__).parent
 REPO_DIR = AGENT_DIR.parent
@@ -89,30 +104,48 @@ def capture_logs(minutes, folder):
 # ---------- 3. Deploys ----------
 
 def capture_deploys(folder):
-    """The deploy history written by deploy.py."""
-    shutil.copy(VICTIM_APP_DIR / "deploys.log", folder / "deploys.jsonl")
-    print("  Deploys: copied deploys.log")
+    """The deploy history written by deploy.py, without hidden test setup deploys."""
+    kept = []
+    with open(VICTIM_APP_DIR / "deploys.log", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if not line:
+                continue
+            deploy = json.loads(line)
+            if deploy["commit"] in HIDDEN_COMMITS:
+                continue
+            kept.append(line)
 
+    with open(folder / "deploys.jsonl", "w", encoding="utf-8") as file:
+        file.write("\n".join(kept) + "\n")
+    print(f"  Deploys: {len(kept)} kept")
 
 # ---------- 4. Commits ----------
 
 def capture_commits(count, folder):
-    """The last few commits that changed the shop, with their code changes."""
-    # "-- victim_app" means: only commits that touched the shop's folder.
+    """The last few commits that changed the shop, with their code changes.
+    Hidden commits are skipped, and hidden files are cut out of every diff."""
+    # Ask for extra commits, because some of them may be hidden.
     log_output = run(
-        ["git", "log", "-n", str(count), "--pretty=format:%h|%aI|%s", "--", "victim_app"],
+        ["git", "log", "-n", str(count + 10), "--pretty=format:%h|%aI|%s", "--", "victim_app"],
         REPO_DIR,
     )
 
     commits = []
     for line in log_output.splitlines():
         commit_id, time, message = line.split("|", 2)
-        diff = run(["git", "show", commit_id, "--format=", "--", "victim_app"], REPO_DIR)
+        if commit_id in HIDDEN_COMMITS:
+            continue
+        diff = run(
+            ["git", "show", commit_id, "--format=", "--", "victim_app"] + HIDDEN_FILES,
+            REPO_DIR,
+        )
         commits.append({"commit": commit_id, "time": time, "message": message, "diff": diff})
+        if len(commits) == count:
+            break
 
     save_json(folder / "commits.json", commits)
     print(f"  Commits: {len(commits)}")
-
 
 # ---------- 5. Code ----------
 
