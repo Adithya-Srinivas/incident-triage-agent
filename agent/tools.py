@@ -2,6 +2,7 @@ import os
 import json
 from pathlib import Path
 from datetime import datetime, timezone
+
 from langchain.tools import tool
 
 # Which fixture (saved incident) the tools read from.
@@ -11,6 +12,8 @@ FIXTURE_NAME = os.getenv("INCIDENT_FIXTURE", "payment_provider_down")
 FIXTURE_DIR = AGENT_DIR / "fixtures" / FIXTURE_NAME
 
 
+# ---------- Helpers ----------
+
 def read_json(file_name):
     """Read a JSON file from the fixture folder, or return None if it isn't there."""
     path = FIXTURE_DIR / file_name
@@ -19,10 +22,33 @@ def read_json(file_name):
     with open(path, encoding="utf-8") as file:
         return json.load(file)
 
+
+def read_jsonl(file_name):
+    """Read a file with one JSON object per line, or return an empty list if it isn't there."""
+    path = FIXTURE_DIR / file_name
+    if not path.exists():
+        return []
+    items = []
+    with open(path, encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if line:
+                items.append(json.loads(line))
+    return items
+
+
 def to_utc(time_text):
     """Turn any ISO time (with any time zone) into UTC, like 2026-12-13T10:58:00."""
     time = datetime.fromisoformat(time_text)
     return time.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def read_logs():
+    """Read every log line from the fixture into a list of dictionaries."""
+    return read_jsonl("app_logs.jsonl")
+
+
+# ---------- Tool 1: Sentry ----------
 
 @tool
 def get_sentry_error() -> str:
@@ -72,15 +98,8 @@ def get_sentry_error() -> str:
 
     return "\n".join(lines)
 
-def read_logs():
-    """Read every log line from the fixture into a list of dictionaries."""
-    logs = []
-    with open(FIXTURE_DIR / "app_logs.jsonl", encoding="utf-8") as file:
-        for line in file:
-            line = line.strip()
-            if line:
-                logs.append(json.loads(line))
-    return logs
+
+# ---------- Tool 2: traffic summary ----------
 
 @tool
 def get_traffic_summary() -> str:
@@ -120,30 +139,29 @@ def get_traffic_summary() -> str:
 
     return "\n".join(lines)
 
+
+# ---------- Tool 3: recent deploys ----------
+
 @tool
 def list_recent_deploys() -> str:
     """List the most recent deploys of the shop: when each happened, which commit, and its message.
 
     Use this to check whether a deploy happened shortly before the problem started.
     """
-    path = FIXTURE_DIR / "deploys.jsonl"
-    if not path.exists():
+    deploys = read_jsonl("deploys.jsonl")
+    if not deploys:
         return "No deploy history available."
-
-    deploys = []
-    with open(path, encoding="utf-8") as file:
-        for line in file:
-            line = line.strip()
-            if line:
-                deploys.append(json.loads(line))
 
     # Newest first, and only the last 5 (older deploys rarely matter).
     deploys.reverse()
     lines = ["time (UTC) | commit | message"]
     for deploy in deploys[:5]:
-        lines.append(f"{deploy['time'][:19]} | {deploy['commit']} | {deploy['message']}")
+        lines.append(f"{to_utc(deploy['time'])} | {deploy['commit']} | {deploy['message']}")
 
     return "\n".join(lines)
+
+
+# ---------- Tool 4: commit changes ----------
 
 @tool(parse_docstring=True)
 def get_commit_changes(commit: str) -> str:
@@ -162,11 +180,22 @@ def get_commit_changes(commit: str) -> str:
             # Very large diffs are cut, so they don't flood the agent.
             if len(diff) > 6000:
                 diff = diff[:6000] + "\n... (diff cut, too long)"
-            return f"Commit {item['commit']} ({to_utc(item['time'])} UTC): {item['message']}\n\n{diff}"
+            return f"Commit {item['commit']} (committed {to_utc(item['time'])} UTC): {item['message']}\n\n{diff}"
 
-    # Not found: tell the agent which commits it CAN look at.
+    # Not in commits.json. Was it deployed? Then it didn't change the shop's code.
+    deployed_commits = [deploy["commit"] for deploy in read_jsonl("deploys.jsonl")]
+    if commit in deployed_commits:
+        return (
+            f"Commit {commit} was deployed, but it did not change the shop's code "
+            f"(victim_app). It only changed other folders, so it cannot have changed how the shop behaves."
+        )
+
+    # Not found anywhere: tell the agent which commits it CAN look at.
     available = ", ".join(item["commit"] for item in commits)
     return f"Commit {commit} not found. Available commits: {available}"
+
+
+# ---------- Tool 5: search logs ----------
 
 @tool(parse_docstring=True)
 def search_logs(
@@ -204,3 +233,52 @@ def search_logs(
     for log in matches[:limit]:
         lines.append(json.dumps(log))
     return "\n".join(lines)
+
+
+# ---------- Tool 6: read code ----------
+
+@tool(parse_docstring=True)
+def read_code(name: str) -> str:
+    """Read the shop's code for one endpoint or one function, as it was during the incident.
+
+    Use this to see what an endpoint does, for example which other functions or
+    outside services it calls. Then read those functions too.
+
+    Args:
+        name: An endpoint path like /payments, or a function or class name like charge_card.
+    """
+    path = FIXTURE_DIR / "code_main.py"
+    if not path.exists():
+        return "No code snapshot is available for this incident."
+    lines = path.read_text(encoding="utf-8").splitlines()
+
+    # 1. Find the line where this endpoint or function starts.
+    start = None
+    for index, line in enumerate(lines):
+        if name.startswith("/"):
+            # An endpoint: find its decorator, like @app.post("/payments")
+            if line.startswith("@app.") and f'"{name}"' in line:
+                start = index
+                break
+        else:
+            # A function or class: find its definition line.
+            if line.startswith((f"def {name}(", f"async def {name}(", f"class {name}(", f"class {name}:")):
+                start = index
+                break
+
+    if start is None:
+        return f"Could not find {name} in the code."
+
+    # 2. Keep lines until the next top-level line (a line with no indentation).
+    found = []
+    seen_definition = False
+    for index in range(start, len(lines)):
+        line = lines[index]
+        is_top_level = line != "" and not line[0].isspace()
+        if seen_definition and is_top_level:
+            break
+        if line.startswith(("def ", "async def ", "class ")):
+            seen_definition = True
+        found.append(f"{index + 1}: {line}")   # add line numbers, so the agent can quote them
+
+    return "\n".join(found).rstrip()

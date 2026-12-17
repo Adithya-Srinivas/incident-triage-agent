@@ -146,8 +146,12 @@ graph = builder.compile()
 
 
 # ---------- Run it ----------
-ALERT = """ALERT: The shop's error rate is high. Customers say checkout is failing.
-Investigate and find the root cause."""
+from tools import FIXTURE_DIR, FIXTURE_NAME
+
+# Each fixture has its own alert, like a real page from monitoring.
+ALERT = (FIXTURE_DIR / "alert.txt").read_text(encoding="utf-8")
+print(f"Incident: {FIXTURE_NAME}")
+print(f"Alert: {ALERT}\n")
 
 result = graph.invoke({"alert": ALERT, "findings": [], "report": None})
 report = result["report"]

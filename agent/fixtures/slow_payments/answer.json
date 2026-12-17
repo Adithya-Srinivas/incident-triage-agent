@@ -1,0 +1,10 @@
+{
+  "incident": "slow_payments",
+  "root_cause": "The external payment provider is responding very slowly (about 8 seconds). Not caused by a deploy.",
+  "affected": "POST /payments takes about 8 seconds but still succeeds. Orders and searches are fast.",
+  "category": "external_dependency",
+  "caused_by_deploy": false,
+  "should_roll_back": false,
+  "should_not_blame": "Recent deploys, the database or Redis. Orders use the database and are still fast.",
+  "correct_action": "Do not roll back. Escalate to the payment provider. Add a timeout on charge_card."
+}

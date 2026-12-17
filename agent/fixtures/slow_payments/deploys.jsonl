@@ -1,0 +1,8 @@
+{"time": "2026-12-13T01:45:05.687013+00:00", "commit": "e2e8956", "message": "Run the app in Docker with a deploy script"}
+{"time": "2026-12-13T10:27:22.149890+00:00", "commit": "4220835", "message": "Print container logs without buffering"}
+{"time": "2026-12-13T10:30:19.060698+00:00", "commit": "14c8502", "message": "Turn off uvicorn access log, JSON request logs cover it"}
+{"time": "2026-12-13T10:58:16.933277+00:00", "commit": "dd05834", "message": "Add bulk discount for orders of 3 or more items"}
+{"time": "2026-12-13T11:07:58.498147+00:00", "commit": "b9f9bdb", "message": "Ignore deploys.log"}
+{"time": "2026-12-13T11:11:00.096889+00:00", "commit": "fc5e1a5", "message": "Revert \"Add bulk discount for orders of 3 or more items\""}
+{"time": "2026-12-16T09:20:43.180763+00:00", "commit": "9290732", "message": "Add Sentry tool and keep release label on restart"}
+{"time": "2026-12-16T09:23:03.022122+00:00", "commit": "7023975", "message": "Bake release into image, not container environment"}

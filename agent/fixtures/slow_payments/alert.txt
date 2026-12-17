@@ -1,0 +1,2 @@
+ALERT: Checkout is very slow. Customers say paying takes a long time.
+Investigate and find the root cause.

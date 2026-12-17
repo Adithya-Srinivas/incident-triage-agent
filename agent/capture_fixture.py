@@ -114,6 +114,13 @@ def capture_commits(count, folder):
     print(f"  Commits: {len(commits)}")
 
 
+# ---------- 5. Code ----------
+
+def capture_code(folder):
+    """A copy of the shop's main code, as it was at the time of the incident."""
+    shutil.copy(VICTIM_APP_DIR / "main.py", folder / "code_main.py")
+    print("  Code: copied main.py")
+
 # ---------- Main ----------
 
 parser = argparse.ArgumentParser(description="Save a snapshot of an incident as a fixture.")
@@ -131,5 +138,6 @@ if args.issue_id:
 capture_logs(args.minutes, folder)
 capture_deploys(folder)
 capture_commits(5, folder)
+capture_code(folder)
 
 print("Done.")
