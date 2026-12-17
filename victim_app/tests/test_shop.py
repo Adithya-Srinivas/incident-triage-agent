@@ -38,7 +38,7 @@ def test_order_total_and_stock_are_right():
 
     response = client.post("/orders", json={"listing_id": listing_id, "quantity": 2})
     assert response.status_code == 200
-    assert response.json()["total_cents"] == 2000   # 2 x $10.00
+    assert response.json()["total_cents"] == 2200   # 2 x $10.00, plus 10% tax
     assert response.json()["status"] == "pending"
 
     listing = client.get(f"/listings/{listing_id}").json()
@@ -75,3 +75,11 @@ def test_search_uses_cache_the_second_time():
 
     second = client.get("/listings", params={"search": unique_word})
     assert second.json()["source"] == "cache"
+
+
+def test_sales_tax_is_added_to_orders():
+    listing_id, _ = make_listing(stock=10, price_cents=1000)
+
+    response = client.post("/orders", json={"listing_id": listing_id, "quantity": 1})
+    assert response.status_code == 200
+    assert response.json()["total_cents"] == 1100   # $10.00 plus 10% tax
