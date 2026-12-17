@@ -1,0 +1,193 @@
+{"time": "2026-12-17T05:41:28.567349+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "f96b4409", "search": "table"}
+{"time": "2026-12-17T05:41:28.572240+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "f96b4409", "path": "/listings", "search": "table", "db_query_ms": 4, "cache_write_ms": 0}
+{"time": "2026-12-17T05:41:28.572732+00:00", "level": "INFO", "message": "request_finished", "request_id": "f96b4409", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 10}
+{"time": "2026-12-17T05:41:29.610747+00:00", "level": "INFO", "message": "order_created", "request_id": "2e118ebb", "order_id": 1547, "listing_id": 2, "quantity": 6, "total_cents": 85140}
+{"time": "2026-12-17T05:41:29.611528+00:00", "level": "INFO", "message": "request_finished", "request_id": "2e118ebb", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 14}
+{"time": "2026-12-17T05:41:29.630910+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "c767170f", "order_id": 1547, "payment_id": 1479, "amount_cents": 85140}
+{"time": "2026-12-17T05:41:29.631370+00:00", "level": "INFO", "message": "request_finished", "request_id": "c767170f", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 15}
+{"time": "2026-12-17T05:41:30.654166+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "4623e782", "search": "table"}
+{"time": "2026-12-17T05:41:30.654497+00:00", "level": "INFO", "message": "request_finished", "request_id": "4623e782", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:31.676460+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "fd0e1b55", "search": "bean"}
+{"time": "2026-12-17T05:41:31.678166+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "fd0e1b55", "path": "/listings", "search": "bean", "db_query_ms": 1, "cache_write_ms": 0}
+{"time": "2026-12-17T05:41:31.678512+00:00", "level": "INFO", "message": "request_finished", "request_id": "fd0e1b55", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 3}
+{"time": "2026-12-17T05:41:32.695214+00:00", "level": "INFO", "message": "order_created", "request_id": "b17c3db8", "order_id": 1548, "listing_id": 4, "quantity": 1, "total_cents": 50490}
+{"time": "2026-12-17T05:41:32.695755+00:00", "level": "INFO", "message": "request_finished", "request_id": "b17c3db8", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 12}
+{"time": "2026-12-17T05:41:32.731332+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "24b06f06", "order_id": 1548, "payment_id": 1480, "amount_cents": 50490}
+{"time": "2026-12-17T05:41:32.731702+00:00", "level": "INFO", "message": "request_finished", "request_id": "24b06f06", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 9}
+{"time": "2026-12-17T05:41:33.760906+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "d1430168", "search": "chair"}
+{"time": "2026-12-17T05:41:33.761705+00:00", "level": "INFO", "message": "request_finished", "request_id": "d1430168", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:34.779461+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "130d194c", "search": "desk"}
+{"time": "2026-12-17T05:41:34.779822+00:00", "level": "INFO", "message": "request_finished", "request_id": "130d194c", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:41:35.813087+00:00", "level": "INFO", "message": "order_created", "request_id": "a01e07b1", "order_id": 1549, "listing_id": 1, "quantity": 6, "total_cents": 32993}
+{"time": "2026-12-17T05:41:35.813568+00:00", "level": "INFO", "message": "request_finished", "request_id": "a01e07b1", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 12}
+{"time": "2026-12-17T05:41:35.828371+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "a2489112", "order_id": 1549, "payment_id": 1481, "amount_cents": 32993}
+{"time": "2026-12-17T05:41:35.828820+00:00", "level": "INFO", "message": "request_finished", "request_id": "a2489112", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 10}
+{"time": "2026-12-17T05:41:36.845595+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "56cea1e1", "search": "chair"}
+{"time": "2026-12-17T05:41:36.845951+00:00", "level": "INFO", "message": "request_finished", "request_id": "56cea1e1", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:37.880952+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "f6945ffc", "search": "desk"}
+{"time": "2026-12-17T05:41:37.882632+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "f6945ffc", "path": "/listings", "search": "desk", "db_query_ms": 1, "cache_write_ms": 0}
+{"time": "2026-12-17T05:41:37.882928+00:00", "level": "INFO", "message": "request_finished", "request_id": "f6945ffc", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 3}
+{"time": "2026-12-17T05:41:38.911089+00:00", "level": "INFO", "message": "order_created", "request_id": "6589153c", "order_id": 1550, "listing_id": 4, "quantity": 5, "total_cents": 252450}
+{"time": "2026-12-17T05:41:38.911492+00:00", "level": "INFO", "message": "request_finished", "request_id": "6589153c", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:41:38.924592+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "c39f23f1", "order_id": 1550, "payment_id": 1482, "amount_cents": 252450}
+{"time": "2026-12-17T05:41:38.925037+00:00", "level": "INFO", "message": "request_finished", "request_id": "c39f23f1", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 9}
+{"time": "2026-12-17T05:41:39.931721+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "86f5a907", "search": "bean"}
+{"time": "2026-12-17T05:41:39.932098+00:00", "level": "INFO", "message": "request_finished", "request_id": "86f5a907", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:41:40.947591+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "bad2a763", "search": "stool"}
+{"time": "2026-12-17T05:41:40.947904+00:00", "level": "INFO", "message": "request_finished", "request_id": "bad2a763", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:41:41.982969+00:00", "level": "INFO", "message": "order_created", "request_id": "0e60011a", "order_id": 1551, "listing_id": 2, "quantity": 2, "total_cents": 28380}
+{"time": "2026-12-17T05:41:41.983422+00:00", "level": "INFO", "message": "request_finished", "request_id": "0e60011a", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:41:42.014181+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "ebd17324", "order_id": 1551, "payment_id": 1483, "amount_cents": 28380}
+{"time": "2026-12-17T05:41:42.014619+00:00", "level": "INFO", "message": "request_finished", "request_id": "ebd17324", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 10}
+{"time": "2026-12-17T05:41:43.042388+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "4df49334", "search": "desk"}
+{"time": "2026-12-17T05:41:43.042784+00:00", "level": "INFO", "message": "request_finished", "request_id": "4df49334", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:44.050645+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "19c35365", "search": "desk"}
+{"time": "2026-12-17T05:41:44.051351+00:00", "level": "INFO", "message": "request_finished", "request_id": "19c35365", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:45.076555+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "8b935fd3", "search": "lamp"}
+{"time": "2026-12-17T05:41:45.079055+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "8b935fd3", "path": "/listings", "search": "lamp", "db_query_ms": 2, "cache_write_ms": 0}
+{"time": "2026-12-17T05:41:45.079663+00:00", "level": "INFO", "message": "request_finished", "request_id": "8b935fd3", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 4}
+{"time": "2026-12-17T05:41:46.094642+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "f5f96b13", "search": "chair"}
+{"time": "2026-12-17T05:41:46.095026+00:00", "level": "INFO", "message": "request_finished", "request_id": "f5f96b13", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:47.117363+00:00", "level": "ERROR", "message": "request_failed", "request_id": "64c9cdde", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:41:48.140475+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "1bb7fe4f", "search": "desk"}
+{"time": "2026-12-17T05:41:48.140994+00:00", "level": "INFO", "message": "request_finished", "request_id": "1bb7fe4f", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:49.159846+00:00", "level": "ERROR", "message": "request_failed", "request_id": "2fd0a631", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:41:50.192148+00:00", "level": "ERROR", "message": "request_failed", "request_id": "87ad457a", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:41:51.212984+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "4035327a", "search": "lamp"}
+{"time": "2026-12-17T05:41:51.213516+00:00", "level": "INFO", "message": "request_finished", "request_id": "4035327a", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:52.220089+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "1beae18a", "search": "chair"}
+{"time": "2026-12-17T05:41:52.220543+00:00", "level": "INFO", "message": "request_finished", "request_id": "1beae18a", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:53.235733+00:00", "level": "INFO", "message": "order_created", "request_id": "f909905d", "order_id": 1552, "listing_id": 3, "quantity": 1, "total_cents": 20790}
+{"time": "2026-12-17T05:41:53.236253+00:00", "level": "INFO", "message": "request_finished", "request_id": "f909905d", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:41:53.263437+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "75848060", "order_id": 1552, "payment_id": 1484, "amount_cents": 20790}
+{"time": "2026-12-17T05:41:53.263867+00:00", "level": "INFO", "message": "request_finished", "request_id": "75848060", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 10}
+{"time": "2026-12-17T05:41:54.282138+00:00", "level": "INFO", "message": "order_created", "request_id": "1f219327", "order_id": 1553, "listing_id": 3, "quantity": 4, "total_cents": 83160}
+{"time": "2026-12-17T05:41:54.282666+00:00", "level": "INFO", "message": "request_finished", "request_id": "1f219327", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 12}
+{"time": "2026-12-17T05:41:54.298076+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "06551e01", "order_id": 1553, "payment_id": 1485, "amount_cents": 83160}
+{"time": "2026-12-17T05:41:54.298546+00:00", "level": "INFO", "message": "request_finished", "request_id": "06551e01", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:41:55.305157+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "82b752a0", "search": "shelf"}
+{"time": "2026-12-17T05:41:55.305511+00:00", "level": "INFO", "message": "request_finished", "request_id": "82b752a0", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:41:56.332499+00:00", "level": "INFO", "message": "order_created", "request_id": "3ea35278", "order_id": 1554, "listing_id": 2, "quantity": 3, "total_cents": 42570}
+{"time": "2026-12-17T05:41:56.332958+00:00", "level": "INFO", "message": "request_finished", "request_id": "3ea35278", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 12}
+{"time": "2026-12-17T05:41:56.348365+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "ac122865", "order_id": 1554, "payment_id": 1486, "amount_cents": 42570}
+{"time": "2026-12-17T05:41:56.348902+00:00", "level": "INFO", "message": "request_finished", "request_id": "ac122865", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 12}
+{"time": "2026-12-17T05:41:57.375698+00:00", "level": "INFO", "message": "order_created", "request_id": "21c390a0", "order_id": 1555, "listing_id": 10, "quantity": 4, "total_cents": 43560}
+{"time": "2026-12-17T05:41:57.376345+00:00", "level": "INFO", "message": "request_finished", "request_id": "21c390a0", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 13}
+{"time": "2026-12-17T05:41:57.403849+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "9c991ef5", "order_id": 1555, "payment_id": 1487, "amount_cents": 43560}
+{"time": "2026-12-17T05:41:57.404372+00:00", "level": "INFO", "message": "request_finished", "request_id": "9c991ef5", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:41:58.415982+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "73ce8f13", "search": "bed"}
+{"time": "2026-12-17T05:41:58.420476+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "73ce8f13", "path": "/listings", "search": "bed", "db_query_ms": 3, "cache_write_ms": 1}
+{"time": "2026-12-17T05:41:58.421318+00:00", "level": "INFO", "message": "request_finished", "request_id": "73ce8f13", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 8}
+{"time": "2026-12-17T05:41:59.465591+00:00", "level": "ERROR", "message": "request_failed", "request_id": "80a4a900", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:42:00.486239+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "bf5733f6", "search": "desk"}
+{"time": "2026-12-17T05:42:00.486703+00:00", "level": "INFO", "message": "request_finished", "request_id": "bf5733f6", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:01.506716+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "6233cd7c", "search": "chair"}
+{"time": "2026-12-17T05:42:01.507022+00:00", "level": "INFO", "message": "request_finished", "request_id": "6233cd7c", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:02.532595+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "72730fc4", "search": "lamp"}
+{"time": "2026-12-17T05:42:02.533189+00:00", "level": "INFO", "message": "request_finished", "request_id": "72730fc4", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:03.560910+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "6768b43e", "search": "bed"}
+{"time": "2026-12-17T05:42:03.561187+00:00", "level": "INFO", "message": "request_finished", "request_id": "6768b43e", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:04.586767+00:00", "level": "INFO", "message": "order_created", "request_id": "006ef813", "order_id": 1556, "listing_id": 4, "quantity": 4, "total_cents": 201960}
+{"time": "2026-12-17T05:42:04.587108+00:00", "level": "INFO", "message": "request_finished", "request_id": "006ef813", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 10}
+{"time": "2026-12-17T05:42:04.616651+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "c2caf7f0", "order_id": 1556, "payment_id": 1488, "amount_cents": 201960}
+{"time": "2026-12-17T05:42:04.617048+00:00", "level": "INFO", "message": "request_finished", "request_id": "c2caf7f0", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 10}
+{"time": "2026-12-17T05:42:05.643909+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "7dddb755", "search": "table"}
+{"time": "2026-12-17T05:42:05.644294+00:00", "level": "INFO", "message": "request_finished", "request_id": "7dddb755", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:06.672696+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "fe1a445d", "search": "lamp"}
+{"time": "2026-12-17T05:42:06.673216+00:00", "level": "INFO", "message": "request_finished", "request_id": "fe1a445d", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:07.698365+00:00", "level": "ERROR", "message": "request_failed", "request_id": "2059ce92", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:42:08.717747+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "ffe28bee", "search": "stool"}
+{"time": "2026-12-17T05:42:08.718057+00:00", "level": "INFO", "message": "request_finished", "request_id": "ffe28bee", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:09.735341+00:00", "level": "INFO", "message": "order_created", "request_id": "af7b4338", "order_id": 1557, "listing_id": 2, "quantity": 1, "total_cents": 14190}
+{"time": "2026-12-17T05:42:09.735758+00:00", "level": "INFO", "message": "request_finished", "request_id": "af7b4338", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 12}
+{"time": "2026-12-17T05:42:09.762334+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "def613d1", "order_id": 1557, "payment_id": 1489, "amount_cents": 14190}
+{"time": "2026-12-17T05:42:09.762773+00:00", "level": "INFO", "message": "request_finished", "request_id": "def613d1", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 10}
+{"time": "2026-12-17T05:42:10.782270+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "0f7c5e20", "search": "desk"}
+{"time": "2026-12-17T05:42:10.782559+00:00", "level": "INFO", "message": "request_finished", "request_id": "0f7c5e20", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:11.803978+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "9115fd48", "search": "lamp"}
+{"time": "2026-12-17T05:42:11.804624+00:00", "level": "INFO", "message": "request_finished", "request_id": "9115fd48", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:12.820904+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "6fbe2b6f", "search": "shelf"}
+{"time": "2026-12-17T05:42:12.821259+00:00", "level": "INFO", "message": "request_finished", "request_id": "6fbe2b6f", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:13.846923+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "eb1def1a", "search": "chair"}
+{"time": "2026-12-17T05:42:13.848673+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "eb1def1a", "path": "/listings", "search": "chair", "db_query_ms": 1, "cache_write_ms": 0}
+{"time": "2026-12-17T05:42:13.849025+00:00", "level": "INFO", "message": "request_finished", "request_id": "eb1def1a", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 3}
+{"time": "2026-12-17T05:42:14.870053+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "47611c0a", "search": "stool"}
+{"time": "2026-12-17T05:42:14.871809+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "47611c0a", "path": "/listings", "search": "stool", "db_query_ms": 1, "cache_write_ms": 0}
+{"time": "2026-12-17T05:42:14.872211+00:00", "level": "INFO", "message": "request_finished", "request_id": "47611c0a", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 3}
+{"time": "2026-12-17T05:42:15.906382+00:00", "level": "INFO", "message": "order_created", "request_id": "7a64b59e", "order_id": 1558, "listing_id": 1, "quantity": 6, "total_cents": 32993}
+{"time": "2026-12-17T05:42:15.906800+00:00", "level": "INFO", "message": "request_finished", "request_id": "7a64b59e", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:42:15.919946+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "48b8cfca", "order_id": 1558, "payment_id": 1490, "amount_cents": 32993}
+{"time": "2026-12-17T05:42:15.920435+00:00", "level": "INFO", "message": "request_finished", "request_id": "48b8cfca", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 9}
+{"time": "2026-12-17T05:42:16.928526+00:00", "level": "ERROR", "message": "request_failed", "request_id": "ed33017a", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:42:17.935835+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "a1a4c525", "search": "table"}
+{"time": "2026-12-17T05:42:17.936311+00:00", "level": "INFO", "message": "request_finished", "request_id": "a1a4c525", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:18.943356+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "4fb66286", "search": "shelf"}
+{"time": "2026-12-17T05:42:18.943827+00:00", "level": "INFO", "message": "request_finished", "request_id": "4fb66286", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:19.970070+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "72fd8b36", "search": "shelf"}
+{"time": "2026-12-17T05:42:19.970401+00:00", "level": "INFO", "message": "request_finished", "request_id": "72fd8b36", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:20.995844+00:00", "level": "ERROR", "message": "request_failed", "request_id": "d4a76176", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:42:22.002617+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "dc93e51d", "search": "bean"}
+{"time": "2026-12-17T05:42:22.002937+00:00", "level": "INFO", "message": "request_finished", "request_id": "dc93e51d", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:23.009856+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "ee3536b2", "search": "table"}
+{"time": "2026-12-17T05:42:23.010271+00:00", "level": "INFO", "message": "request_finished", "request_id": "ee3536b2", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:24.016953+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "c111ffad", "search": "bean"}
+{"time": "2026-12-17T05:42:24.017249+00:00", "level": "INFO", "message": "request_finished", "request_id": "c111ffad", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:25.024796+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "5ccdb7ec", "search": "chair"}
+{"time": "2026-12-17T05:42:25.025202+00:00", "level": "INFO", "message": "request_finished", "request_id": "5ccdb7ec", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:26.031586+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "5b31d85a", "search": "lamp"}
+{"time": "2026-12-17T05:42:26.032241+00:00", "level": "INFO", "message": "request_finished", "request_id": "5b31d85a", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:27.050282+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "34af6edb", "search": "desk"}
+{"time": "2026-12-17T05:42:27.050752+00:00", "level": "INFO", "message": "request_finished", "request_id": "34af6edb", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:28.080600+00:00", "level": "INFO", "message": "order_created", "request_id": "bef06f17", "order_id": 1559, "listing_id": 1, "quantity": 1, "total_cents": 5498}
+{"time": "2026-12-17T05:42:28.081069+00:00", "level": "INFO", "message": "request_finished", "request_id": "bef06f17", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:42:28.094670+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "ae30e696", "order_id": 1559, "payment_id": 1491, "amount_cents": 5498}
+{"time": "2026-12-17T05:42:28.095130+00:00", "level": "INFO", "message": "request_finished", "request_id": "ae30e696", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 9}
+{"time": "2026-12-17T05:42:29.118261+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "4d95bb44", "search": "desk"}
+{"time": "2026-12-17T05:42:29.118727+00:00", "level": "INFO", "message": "request_finished", "request_id": "4d95bb44", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:30.126969+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "7eb1dcb6", "search": "stool"}
+{"time": "2026-12-17T05:42:30.127337+00:00", "level": "INFO", "message": "request_finished", "request_id": "7eb1dcb6", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:31.134701+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "8e5fe83f", "search": "shelf"}
+{"time": "2026-12-17T05:42:31.136470+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "8e5fe83f", "path": "/listings", "search": "shelf", "db_query_ms": 1, "cache_write_ms": 0}
+{"time": "2026-12-17T05:42:31.136871+00:00", "level": "INFO", "message": "request_finished", "request_id": "8e5fe83f", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 3}
+{"time": "2026-12-17T05:42:32.144400+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "1c30c065", "search": "bed"}
+{"time": "2026-12-17T05:42:32.144865+00:00", "level": "INFO", "message": "request_finished", "request_id": "1c30c065", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:33.155265+00:00", "level": "ERROR", "message": "request_failed", "request_id": "2d3c1a1d", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 4}
+{"time": "2026-12-17T05:42:34.185341+00:00", "level": "INFO", "message": "order_created", "request_id": "ebb9eecf", "order_id": 1560, "listing_id": 1, "quantity": 3, "total_cents": 16496}
+{"time": "2026-12-17T05:42:34.185815+00:00", "level": "INFO", "message": "request_finished", "request_id": "ebb9eecf", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:42:34.201471+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "28c4ed5f", "order_id": 1560, "payment_id": 1492, "amount_cents": 16496}
+{"time": "2026-12-17T05:42:34.202088+00:00", "level": "INFO", "message": "request_finished", "request_id": "28c4ed5f", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:42:35.209024+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "1c24a8c8", "search": "bed"}
+{"time": "2026-12-17T05:42:35.209397+00:00", "level": "INFO", "message": "request_finished", "request_id": "1c24a8c8", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:36.239603+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "b2195662", "search": "desk"}
+{"time": "2026-12-17T05:42:36.240235+00:00", "level": "INFO", "message": "request_finished", "request_id": "b2195662", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:37.259263+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "8d0a0240", "search": "desk"}
+{"time": "2026-12-17T05:42:37.259621+00:00", "level": "INFO", "message": "request_finished", "request_id": "8d0a0240", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:38.288179+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "685c3751", "search": "table"}
+{"time": "2026-12-17T05:42:38.289922+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "685c3751", "path": "/listings", "search": "table", "db_query_ms": 1, "cache_write_ms": 0}
+{"time": "2026-12-17T05:42:38.290257+00:00", "level": "INFO", "message": "request_finished", "request_id": "685c3751", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 3}
+{"time": "2026-12-17T05:42:39.311019+00:00", "level": "ERROR", "message": "request_failed", "request_id": "3b870fe8", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:42:40.327826+00:00", "level": "INFO", "message": "order_created", "request_id": "18d179ae", "order_id": 1561, "listing_id": 2, "quantity": 1, "total_cents": 14190}
+{"time": "2026-12-17T05:42:40.328255+00:00", "level": "INFO", "message": "request_finished", "request_id": "18d179ae", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 11}
+{"time": "2026-12-17T05:42:40.356513+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "458f6402", "order_id": 1561, "payment_id": 1493, "amount_cents": 14190}
+{"time": "2026-12-17T05:42:40.356956+00:00", "level": "INFO", "message": "request_finished", "request_id": "458f6402", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 10}
+{"time": "2026-12-17T05:42:41.371903+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "f4306779", "search": "table"}
+{"time": "2026-12-17T05:42:41.372179+00:00", "level": "INFO", "message": "request_finished", "request_id": "f4306779", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:42.401496+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "3142228b", "search": "shelf"}
+{"time": "2026-12-17T05:42:42.401854+00:00", "level": "INFO", "message": "request_finished", "request_id": "3142228b", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 2}
+{"time": "2026-12-17T05:42:43.426353+00:00", "level": "ERROR", "message": "request_failed", "request_id": "558e1a58", "method": "POST", "path": "/orders", "status": 500, "duration_ms": 3}
+{"time": "2026-12-17T05:42:44.433158+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "5b192d37", "search": "bean"}
+{"time": "2026-12-17T05:42:44.435087+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "5b192d37", "path": "/listings", "search": "bean", "db_query_ms": 1, "cache_write_ms": 0}
+{"time": "2026-12-17T05:42:44.435402+00:00", "level": "INFO", "message": "request_finished", "request_id": "5b192d37", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 4}
+{"time": "2026-12-17T05:42:45.467562+00:00", "level": "INFO", "message": "order_created", "request_id": "a607209d", "order_id": 1562, "listing_id": 1, "quantity": 3, "total_cents": 16496}
+{"time": "2026-12-17T05:42:45.468026+00:00", "level": "INFO", "message": "request_finished", "request_id": "a607209d", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 12}
+{"time": "2026-12-17T05:42:45.481587+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "513050a5", "order_id": 1562, "payment_id": 1494, "amount_cents": 16496}
+{"time": "2026-12-17T05:42:45.482002+00:00", "level": "INFO", "message": "request_finished", "request_id": "513050a5", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 9}
+{"time": "2026-12-17T05:42:46.512269+00:00", "level": "INFO", "message": "listings_cache_hit", "request_id": "db50e264", "search": "table"}
+{"time": "2026-12-17T05:42:46.512585+00:00", "level": "INFO", "message": "request_finished", "request_id": "db50e264", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 1}
+{"time": "2026-12-17T05:42:47.522105+00:00", "level": "INFO", "message": "listings_cache_miss", "request_id": "e1737fa8", "search": "desk"}
+{"time": "2026-12-17T05:42:47.525084+00:00", "level": "INFO", "message": "listings_search_timing", "request_id": "e1737fa8", "path": "/listings", "search": "desk", "db_query_ms": 2, "cache_write_ms": 1}
+{"time": "2026-12-17T05:42:47.525742+00:00", "level": "INFO", "message": "request_finished", "request_id": "e1737fa8", "method": "GET", "path": "/listings", "status": 200, "duration_ms": 6}
+{"time": "2026-12-17T05:42:48.539566+00:00", "level": "INFO", "message": "order_created", "request_id": "9d8b7c59", "order_id": 1563, "listing_id": 3, "quantity": 5, "total_cents": 103950}
+{"time": "2026-12-17T05:42:48.540042+00:00", "level": "INFO", "message": "request_finished", "request_id": "9d8b7c59", "method": "POST", "path": "/orders", "status": 200, "duration_ms": 9}
+{"time": "2026-12-17T05:42:48.553894+00:00", "level": "INFO", "message": "payment_succeeded", "request_id": "0df2413a", "order_id": 1563, "payment_id": 1495, "amount_cents": 103950}
+{"time": "2026-12-17T05:42:48.554357+00:00", "level": "INFO", "message": "request_finished", "request_id": "0df2413a", "method": "POST", "path": "/payments", "status": 200, "duration_ms": 10}
