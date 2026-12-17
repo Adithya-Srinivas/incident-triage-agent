@@ -158,11 +158,6 @@ def search_listings(request: Request, search: str = "", db: Session = Depends(ge
 
     log_info("listings_cache_miss", request_id=request.state.request_id, search=search)
 
-    # Break switch: pretend the search query is slow (like a missing index).
-    # pg_sleep(3) makes Postgres itself wait 3 seconds, so it looks like a real slow query.
-    if is_on("slow_search"):
-        db.execute(text("SELECT pg_sleep(3)"))
-
     query = select(Listing).where(Listing.title.ilike(f"%{search}%"))
     listings = db.scalars(query).all()
     results = [listing_to_dict(listing) for listing in listings]
