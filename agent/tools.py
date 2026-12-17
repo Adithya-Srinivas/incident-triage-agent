@@ -146,6 +146,29 @@ def list_recent_deploys() -> str:
     return "\n".join(lines)
 
 @tool(parse_docstring=True)
+def get_commit_changes(commit: str) -> str:
+    """Show the code changes (diff) of one commit to the shop.
+
+    Use this after list_recent_deploys, to check what a suspicious deploy changed.
+
+    Args:
+        commit: The short commit ID, for example dd05834.
+    """
+    commits = read_json("commits.json") or []
+
+    for item in commits:
+        if item["commit"] == commit:
+            diff = item["diff"]
+            # Very large diffs are cut, so they don't flood the agent.
+            if len(diff) > 6000:
+                diff = diff[:6000] + "\n... (diff cut, too long)"
+            return f"Commit {item['commit']} ({to_utc(item['time'])} UTC): {item['message']}\n\n{diff}"
+
+    # Not found: tell the agent which commits it CAN look at.
+    available = ", ".join(item["commit"] for item in commits)
+    return f"Commit {commit} not found. Available commits: {available}"
+
+@tool(parse_docstring=True)
 def search_logs(
     path: str = "",
     request_id: str = "",
