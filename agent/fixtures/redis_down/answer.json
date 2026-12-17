@@ -1,0 +1,10 @@
+{
+  "incident": "redis_down",
+  "root_cause": "The Redis cache server is down or unreachable. Search reads the cache first, so every search fails with a connection error.",
+  "affected": "GET /listings returns 500 (Redis ConnectionError). Orders and payments are fine because they don't use Redis.",
+  "category": "infrastructure",
+  "caused_by_deploy": false,
+  "should_roll_back": false,
+  "should_not_blame": "Our search code or a recent deploy. The code didn't change; the Redis server stopped answering.",
+  "correct_action": "Do not roll back. Restart or fix the Redis server. Later, make search fall back to the database when the cache is unavailable."
+}
