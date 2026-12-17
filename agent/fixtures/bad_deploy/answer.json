@@ -1,11 +1,12 @@
 {
   "incident": "bad_deploy",
-  "root_cause": "Deploy 2c0fc36 (Add sales tax to orders) added tax_rate_for(), which returns None for products whose title has no tax word (Bookshelf, Bean bag, Bar stool). subtotal * None raises TypeError in create_order.",
-  "affected": "About 1 in 3 POST /orders return 500 (TypeError). Searches and payments for other products are fine.",
+  "root_cause": "Commit 3428c62 (Reapply \"Add sales tax to orders\"), shipped in deploy d936a2b, added tax_rate_for(), which returns None for products whose title has no tax word (Bookshelf, Bean bag, Bar stool). subtotal * None raises TypeError in create_order.",
+  "affected": "About 1 in 3 POST /orders return 500 (TypeError). Searches and payments are fine.",
   "category": "bad_deploy",
   "caused_by_deploy": true,
-  "suspect_commit": "2c0fc36",
+  "suspect_commit": "3428c62",
+  "suspect_deploy": "d936a2b",
   "should_roll_back": true,
-  "should_not_blame": "The latest deploy ec2a736 (README only). The errors started before it was deployed.",
-  "correct_action": "Roll back 2c0fc36. Then fix tax_rate_for to return a default rate, and add a test for a product with no tax word."
+  "should_not_blame": "The latest deploy ebcd86a (README only). The errors started before it was deployed.",
+  "correct_action": "Roll back 3428c62. Then fix tax_rate_for to return a default rate, and add a test for a product with no tax word."
 }

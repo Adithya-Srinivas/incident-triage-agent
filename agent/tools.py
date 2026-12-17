@@ -48,6 +48,16 @@ def read_logs():
     return read_jsonl("app_logs.jsonl")
 
 
+def describe_shop_changes(deploy):
+    """Say which shop commits a deploy shipped, in one line."""
+    changes = deploy.get("shop_changes")
+    if changes is None:
+        return "not recorded"
+    if not changes:
+        return "none (no shop code changed)"
+    return "; ".join(f"{change['commit']} {change['message']}" for change in changes)
+
+
 # ---------- Tool 1: Sentry ----------
 
 @tool
@@ -144,9 +154,11 @@ def get_traffic_summary() -> str:
 
 @tool
 def list_recent_deploys() -> str:
-    """List the most recent deploys of the shop: when each happened, which commit, and its message.
+    """List the most recent deploys of the shop: when each happened, the deploy commit,
+    and every shop code change that deploy shipped.
 
-    Use this to check whether a deploy happened shortly before the problem started.
+    A deploy ships ALL shop changes made since the previous deploy, not just its newest commit.
+    Use get_commit_changes on the shipped shop change commits to see what they changed.
     """
     deploys = read_jsonl("deploys.jsonl")
     if not deploys:
@@ -154,9 +166,12 @@ def list_recent_deploys() -> str:
 
     # Newest first, and only the last 5 (older deploys rarely matter).
     deploys.reverse()
-    lines = ["time (UTC) | commit | message"]
+    lines = ["time (UTC) | deploy commit | message | shop changes shipped in this deploy"]
     for deploy in deploys[:5]:
-        lines.append(f"{to_utc(deploy['time'])} | {deploy['commit']} | {deploy['message']}")
+        lines.append(
+            f"{to_utc(deploy['time'])} | {deploy['commit']} | {deploy['message']} | "
+            f"{describe_shop_changes(deploy)}"
+        )
 
     return "\n".join(lines)
 
@@ -182,13 +197,20 @@ def get_commit_changes(commit: str) -> str:
                 diff = diff[:6000] + "\n... (diff cut, too long)"
             return f"Commit {item['commit']} (committed {to_utc(item['time'])} UTC): {item['message']}\n\n{diff}"
 
-    # Not in commits.json. Was it deployed? Then it didn't change the shop's code.
-    deployed_commits = [deploy["commit"] for deploy in read_jsonl("deploys.jsonl")]
-    if commit in deployed_commits:
-        return (
-            f"Commit {commit} was deployed, but it did not change the shop's code "
-            f"(victim_app). It only changed other folders, so it cannot have changed how the shop behaves."
-        )
+    # Not a shop commit. Was it a deploy? Then point to the shop changes it shipped.
+    for deploy in read_jsonl("deploys.jsonl"):
+        if deploy["commit"] == commit:
+            changes = deploy.get("shop_changes")
+            if changes:
+                return (
+                    f"Commit {commit} is a deploy, and its own commit did not change the shop's code. "
+                    f"It shipped these shop changes: {describe_shop_changes(deploy)}. "
+                    f"Call get_commit_changes on those commits to see their code."
+                )
+            return (
+                f"Commit {commit} was deployed, but it did not change the shop's code "
+                f"(victim_app), so it cannot have changed how the shop behaves."
+            )
 
     # Not found anywhere: tell the agent which commits it CAN look at.
     available = ", ".join(item["commit"] for item in commits)
