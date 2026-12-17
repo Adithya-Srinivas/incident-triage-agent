@@ -15,6 +15,7 @@ from tools import (
     search_logs,
     list_recent_deploys,
     get_commit_changes,
+    read_code,
 )
 
 load_dotenv(override=True)
@@ -37,21 +38,25 @@ class IncidentState(TypedDict):
 
 errors_agent = create_agent(
     model=INVESTIGATOR_MODEL,
-    tools=[get_sentry_error, search_logs],
+    tools=[get_sentry_error, search_logs, read_code],
     system_prompt="""You investigate the ERRORS side of a production incident.
 Find: the exact error, which endpoint, when it first appeared, and where in our code it is raised.
+Use read_code to read the failing endpoint and the functions it calls, so you can say
+which outside services (if any) the failing code depends on.
 Always write times with their FULL date in UTC, like 2026-12-16T08:52:33. Never write a time without its date.
 Report facts only, in under 150 words. Do not decide the root cause.""",
 )
 
 traffic_agent = create_agent(
     model=INVESTIGATOR_MODEL,
-    tools=[get_traffic_summary, search_logs],
+    tools=[get_traffic_summary, search_logs, read_code],
     system_prompt="""You investigate the TRAFFIC side of a production incident.
 Find: which endpoints are failing or slow, which are healthy, the exact minute the problem started,
 error rates, and response times before and during the problem.
+For each affected endpoint, use read_code to see what it does and which functions or outside
+services it calls. Compare it with the healthy endpoints: what does the broken one do that they don't?
 Always write times with their FULL date in UTC, like 2026-12-16T08:52. Never write a time without its date.
-Report facts only, in under 150 words. Do not decide the root cause.""",
+Report facts only, in under 200 words. Do not decide the root cause.""",
 )
 
 changes_agent = create_agent(

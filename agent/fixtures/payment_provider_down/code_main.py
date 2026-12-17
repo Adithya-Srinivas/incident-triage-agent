@@ -14,6 +14,7 @@ from database import engine, redis_client, Base, get_db
 from models import Listing, Order, Payment
 from logging_setup import log_info, log_warning, log_error
 from break_switches import SWITCHES, is_on, set_switch
+import payment_provider
 
 # ---------- Sentry ----------
 # Start Sentry before creating the app, so it can catch everything.
@@ -108,20 +109,9 @@ def order_to_dict(order):
     }
 
 
-class PaymentProviderError(Exception):
-    """The (pretend) payment provider failed."""
-    pass
-
-
 def charge_card(amount_cents):
-    """Pretend payment provider. Break switches can make it fail or go slow."""
-    if is_on("payment_provider_down"):
-        raise PaymentProviderError("Payment provider returned 503 Service Unavailable")
-
-    if is_on("slow_payments"):
-        time.sleep(8)   # pretend the provider is taking ages to answer
-
-    return True
+    """Charge the customer's card through our external payment provider."""
+    return payment_provider.charge(amount_cents)
 
 
 def check_admin_token(x_admin_token: str = Header(default="")):
