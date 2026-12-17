@@ -7,6 +7,8 @@ from langchain.agents import create_agent
 from langchain_anthropic import ChatAnthropic
 from langgraph.graph import StateGraph, START, END
 
+from report import IncidentReport
+
 from tools import (
     get_sentry_error,
     get_traffic_summary,
@@ -28,7 +30,7 @@ class IncidentState(TypedDict):
     # Three investigators write here at the same time, so we need a reducer.
     # operator.add joins their lists together instead of overwriting.
     findings: Annotated[list[str], operator.add]
-    report: str
+    report: IncidentReport | None
 
 
 # ---------- The three investigators (each is a small agent with its own tools) ----------
@@ -37,7 +39,8 @@ errors_agent = create_agent(
     model=INVESTIGATOR_MODEL,
     tools=[get_sentry_error, search_logs],
     system_prompt="""You investigate the ERRORS side of a production incident.
-Find: the exact error, which endpoint, when it first appeared (UTC), and where in our code it is raised.
+Find: the exact error, which endpoint, when it first appeared, and where in our code it is raised.
+Always write times with their FULL date in UTC, like 2026-12-16T08:52:33. Never write a time without its date.
 Report facts only, in under 150 words. Do not decide the root cause.""",
 )
 
@@ -45,8 +48,9 @@ traffic_agent = create_agent(
     model=INVESTIGATOR_MODEL,
     tools=[get_traffic_summary, search_logs],
     system_prompt="""You investigate the TRAFFIC side of a production incident.
-Find: which endpoints are failing or slow, which are healthy, the exact minute the problem started (UTC),
+Find: which endpoints are failing or slow, which are healthy, the exact minute the problem started,
 error rates, and response times before and during the problem.
+Always write times with their FULL date in UTC, like 2026-12-16T08:52. Never write a time without its date.
 Report facts only, in under 150 words. Do not decide the root cause.""",
 )
 
@@ -54,8 +58,10 @@ changes_agent = create_agent(
     model=INVESTIGATOR_MODEL,
     tools=[list_recent_deploys, get_commit_changes],
     system_prompt="""You investigate WHAT CHANGED before a production incident.
-List the recent deploys with their times (UTC). For the 3 most recent deploys, read their code changes
-and summarise what each one changed (which files and functions).
+List the recent deploys with their FULL date and time in UTC, like 2026-12-13T11:11:00.
+Never write a time without its date.
+For the 3 most recent deploys, read their code changes and summarise what each one changed
+(which files and functions).
 Report facts only, in under 200 words. You do not know when the incident started,
 so do not decide whether a deploy caused it.""",
 )
@@ -93,22 +99,27 @@ from different angles. Combine their findings and decide the root cause.
 Rules:
 - Only blame a deploy if it happened shortly BEFORE the problem started
   AND its code changes are related to what is failing.
+- When comparing times, always compare the FULL date and time, not just the time of day.
+  If a finding gives a time without a date, treat its date as unknown. Do not assume it.
 - If the evidence points outside our code (for example an external service), say so.
 - Every claim must come from the findings. Do not invent facts.
+- Only set should_roll_back to true if a deploy caused it, and give its exact commit in suspect_commit."""
 
-Write the report with these headings:
-Summary, Root cause, Evidence, Recommended action, Confidence (low, medium or high).
-Only suggest a rollback if a deploy caused the problem, and name the exact commit."""
+
+# Same model, but now it must answer by filling in an IncidentReport.
+# method="json_schema" asks Claude for JSON matching the schema directly.
+# (The default method, forced tool calling, is not supported on newer Claude models.)
+STRUCTURED_COORDINATOR = COORDINATOR_MODEL.with_structured_output(IncidentReport, method="json_schema")
 
 
 def coordinator(state: IncidentState):
     print("[Coordinator] combining findings")
     all_findings = "\n\n".join(state["findings"])
-    response = COORDINATOR_MODEL.invoke([
+    report = STRUCTURED_COORDINATOR.invoke([
         {"role": "system", "content": COORDINATOR_PROMPT},
         {"role": "user", "content": f"Alert:\n{state['alert']}\n\nFindings:\n{all_findings}"},
     ])
-    return {"report": response.text}
+    return {"report": report}
 
 
 # ---------- Build the graph ----------
@@ -138,11 +149,16 @@ graph = builder.compile()
 ALERT = """ALERT: The shop's error rate is high. Customers say checkout is failing.
 Investigate and find the root cause."""
 
-result = graph.invoke({"alert": ALERT, "findings": [], "report": ""})
+result = graph.invoke({"alert": ALERT, "findings": [], "report": None})
+report = result["report"]
 
-print("\n========== FINDINGS ==========")
-for finding in result["findings"]:
-    print(finding, "\n")
+print("\n========== REPORT (as data) ==========")
+print(report.model_dump_json(indent=2))
 
-print("========== REPORT ==========")
-print(result["report"])
+# Now CODE can make decisions from the report, no text searching needed.
+print("\n========== WHAT CODE DECIDES ==========")
+print(f"Category: {report.category}")
+if report.should_roll_back:
+    print(f"Proposed action: roll back commit {report.suspect_commit} (needs human approval)")
+else:
+    print("Proposed action: no rollback")
