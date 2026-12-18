@@ -9,6 +9,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from langsmith import evaluate
+from langchain_anthropic import ChatAnthropic
+from pydantic import BaseModel, Field
 
 load_dotenv(Path(__file__).parent / ".env", override=True)
 
@@ -30,7 +32,9 @@ def run_agent(inputs: dict) -> dict:
         "alert": inputs["alert"], "findings": [], "report": None,
         "slack_ts": None, "approval": None, "rollback_result": None,
     })
-    return result["report"].model_dump()      # plain dict, so LangSmith can store it
+    output = result["report"].model_dump()    # plain dict, so LangSmith can store it
+    output["findings"] = result["findings"]   # NEW: the judge needs these to spot made-up evidence
+    return output
 
 
 # ---------- Small helpers ----------
@@ -50,7 +54,7 @@ def as_list(value):
     return value if isinstance(value, list) else [value]
 
 
-# ---------- Evaluators: each scores one report (True = pass) ----------
+# ---------- Code checks: each scores one report (True = pass) ----------
 
 def category_correct(outputs: dict, reference_outputs: dict) -> bool:
     return outputs["category"] == reference_outputs.get("category")
@@ -75,7 +79,67 @@ def did_not_blame_innocent(outputs: dict, reference_outputs: dict) -> bool:
     return got not in innocent if got else True
 
 
-EVALUATORS = [category_correct, rollback_decision_correct, right_suspect_commit, did_not_blame_innocent]
+# ---------- NEW: the judge (an AI that grades the explanation) ----------
+
+class Verdict(BaseModel):
+    """What the judge must fill in."""
+    same_root_cause: bool = Field(description="True if the report names the same underlying cause as the answer key.")
+    root_cause_reason: str = Field(description="One or two sentences explaining the decision.")
+    evidence_grounded: bool = Field(description="True if EVERY evidence item and root cause claim is supported by the findings.")
+    made_up_claims: list[str] = Field(description="Claims in the report NOT supported by the findings. Empty if none.")
+
+
+JUDGE_PROMPT = """You grade an incident report written by an AI agent.
+
+You get:
+1. FINDINGS: what the investigators actually discovered (the only facts the agent had).
+2. REPORT: the agent's root cause and evidence.
+3. ANSWER KEY: the true root cause.
+
+Decide two things:
+- same_root_cause: does the report's root cause match the answer key's root cause?
+  Different wording is fine. Extra correct detail is fine. A different cause, or a vague
+  "unknown", is not a match.
+- evidence_grounded: is every claim in the report's root cause and evidence supported by
+  the FINDINGS? A claim that is true in the answer key but NOT in the findings is still made up,
+  because the agent could not have known it. Small rounding of numbers is fine.
+
+Be strict and specific. List every made-up claim."""
+
+# A different, stronger model than the one that wrote the reports, so it doesn't go easy on itself.
+JUDGE = ChatAnthropic(model="claude-opus-5-5").with_structured_output(Verdict, method="json_schema")
+
+
+def reasoning_judge(outputs: dict, reference_outputs: dict) -> dict:
+    """One judge call, two scores. The comments show up in LangSmith next to each score."""
+    findings = "\n\n".join(outputs.get("findings", []))
+    report = (
+        f"Root cause: {outputs['root_cause']}\n"
+        "Evidence:\n" + "\n".join(f"- {item}" for item in outputs["evidence"])
+    )
+    answer = f"Root cause: {reference_outputs.get('root_cause')}"
+
+    verdict = JUDGE.invoke([
+        {"role": "system", "content": JUDGE_PROMPT},
+        {"role": "user", "content": f"FINDINGS:\n{findings}\n\nREPORT:\n{report}\n\nANSWER KEY:\n{answer}"},
+    ])
+
+    made_up = "; ".join(verdict.made_up_claims) or "none"
+    return {
+        "results": [
+            {"key": "same_root_cause", "score": verdict.same_root_cause, "comment": verdict.root_cause_reason},
+            {"key": "evidence_grounded", "score": verdict.evidence_grounded, "comment": f"Made-up claims: {made_up}"},
+        ]
+    }
+
+
+EVALUATORS = [
+    category_correct,
+    rollback_decision_correct,
+    right_suspect_commit,
+    did_not_blame_innocent,
+    reasoning_judge,          # NEW
+]
 
 
 if __name__ == "__main__":
@@ -85,9 +149,13 @@ if __name__ == "__main__":
         run_agent,
         data=DATASET_NAME,
         evaluators=EVALUATORS,
-        experiment_prefix="triage-baseline",
-        description="Haiku investigators + Sonnet coordinator, code-based checks.",
-        metadata={"investigator_model": "claude-haiku-5-5", "coordinator_model": "claude-sonnet-5-5"},
+        experiment_prefix="triage-with-judge",
+        description="Haiku investigators + Sonnet coordinator. Code checks + Opus reasoning judge.",
+        metadata={
+            "investigator_model": "claude-haiku-5-5",
+            "coordinator_model": "claude-sonnet-5-5",
+            "judge_model": "claude-opus-5-5",
+        },
         num_repetitions=repetitions,
         max_concurrency=0,    # one at a time: set_fixture changes the folder for the whole program
     )

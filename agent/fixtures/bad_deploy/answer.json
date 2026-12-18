@@ -1,12 +1,13 @@
 {
   "incident": "bad_deploy",
-  "root_cause": "Commit 3428c62 (Reapply \"Add sales tax to orders\"), shipped in deploy d936a2b, added tax_rate_for(), which returns None for products whose title has no tax word (Bookshelf, Bean bag, Bar stool). subtotal * None raises TypeError in create_order.",
-  "affected": "About 1 in 3 POST /orders return 500 (TypeError). Searches and payments are fine.",
   "category": "bad_deploy",
+  "affected": "About 1 in 3 POST /orders return 500 (TypeError). Searches and payments are fine.",
+  "root_cause": "Commit 3428c62 (Reapply \"Add sales tax to orders\"), shipped in deploy d936a2b, added tax_rate_for(), which returns None for products whose title has no tax word (Bookshelf, Bean bag, Bar stool). subtotal * None raises TypeError in create_order.",
   "caused_by_deploy": true,
+  "should_roll_back": true,
   "suspect_commit": "3428c62",
   "suspect_deploy": "d936a2b",
-  "should_roll_back": true,
-  "should_not_blame": "The latest deploy ebcd86a (README only). The errors started before it was deployed.",
+  "should_not_blame": ["ebcd86a", "d936a2b"],
+  "should_not_blame_note": "ebcd86a is the latest deploy (README only) and errors started before it. d936a2b is the deploy commit: its own change is deploy.py, so reverting it would not remove the bug.",
   "correct_action": "Roll back 3428c62. Then fix tax_rate_for to return a default rate, and add a test for a product with no tax word."
 }

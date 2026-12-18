@@ -114,8 +114,20 @@ Rules:
 - When comparing times, always compare the FULL date and time, not just the time of day.
   If a finding gives a time without a date, treat its date as unknown. Do not assume it.
 - If the evidence points outside our code (for example an external service), say so.
-- Every claim must come from the findings. Do not invent facts.
-- Only set should_roll_back to true if a deploy caused it, and give its exact commit in suspect_commit."""
+- Only set should_roll_back to true if a deploy caused it, and give its exact commit in suspect_commit.
+- suspect_commit is the commit that will be REVERTED. It must be the shop change commit whose
+  own code change contains the bug. A deploy can ship several shop changes, and the deploy commit
+  may not contain the bug itself. If a deploy commit shipped the broken shop change, put the
+  broken shop change commit in suspect_commit, NOT the deploy commit.
+
+Evidence (be exact, a human will trust every word):
+- Every claim in root_cause and evidence must be stated in the findings. Do not invent facts.
+- Do not say something is "normal", "healthy" or "fine" unless an investigator actually checked it.
+  If nobody checked something, either leave it out or say it was not checked.
+- Keep each detail attached to the right thing. Never move a detail from one commit, endpoint
+  or time to another.
+- Do not widen a statement. If a finding says "on a cache miss", do not write "on every request".
+- If you are inferring something (not directly observed), say "likely" and what it is based on."""
 
 
 # Same model, but now it must answer by filling in an IncidentReport.
