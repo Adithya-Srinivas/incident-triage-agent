@@ -1,5 +1,4 @@
 import sys
-from rollback import perform_rollback
+from rollback import perform_rollback, to_text
 
-# Usage: python try_rollback.py <commit>
-print(perform_rollback(sys.argv[1]))
+print(to_text(perform_rollback(sys.argv[1])))

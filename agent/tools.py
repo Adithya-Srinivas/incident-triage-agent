@@ -12,6 +12,19 @@ FIXTURE_NAME = os.getenv("INCIDENT_FIXTURE", "payment_provider_down")
 FIXTURE_DIR = AGENT_DIR / "fixtures" / FIXTURE_NAME
 
 
+def set_fixture(name):
+    """Point every tool at a different incident snapshot.
+
+    The eval runs many incidents in one program, so it calls this before each one.
+    This changes the folder for the WHOLE program, so only run one incident at a time.
+    """
+    global FIXTURE_NAME, FIXTURE_DIR   # change the module's settings, not local copies
+    folder = AGENT_DIR / "fixtures" / name
+    if not folder.exists():
+        raise ValueError(f"No fixture called {name}")
+    FIXTURE_NAME = name
+    FIXTURE_DIR = folder
+
 # ---------- Helpers ----------
 
 def read_json(file_name):

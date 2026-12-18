@@ -32,14 +32,47 @@ def wait_until_healthy(seconds=60):
     return False
 
 
+# ---------- The three possible results ----------
+# Plain dictionaries, so they save in the Postgres checkpoint with no extra setup.
+
+def blocked(check, reason):
+    """Our own guardrail said no. Nothing was touched."""
+    return {"outcome": "blocked", "stopped_by": "Agent safety check",
+            "step": check, "reason": reason, "done": []}
+
+
+def failed(step, stopped_by, reason, done):
+    """A real step (git, deploy, health check) went wrong. 'done' = what already happened."""
+    return {"outcome": "failed", "stopped_by": stopped_by,
+            "step": step, "reason": reason, "done": done}
+
+
+def succeeded(done):
+    """Everything worked."""
+    return {"outcome": "done", "stopped_by": None,
+            "step": None, "reason": None, "done": done}
+
+
+def to_text(result):
+    """Turn a result into plain text for the terminal."""
+    if result["outcome"] == "done":
+        lines = ["ROLLED BACK"]
+    elif result["outcome"] == "blocked":
+        lines = [f"BLOCKED by the agent safety check ({result['step']}): {result['reason']}"]
+    else:
+        lines = [f"FAILED at {result['step']} (stopped by {result['stopped_by']}): {result['reason']}"]
+    lines += [f"  done: {step}" for step in result["done"]]
+    return "\n".join(lines)
+
+
 def perform_rollback(commit):
     """Revert one commit, push, deploy and check the shop is healthy.
-    Returns a short text report of what happened."""
+    Returns a dictionary saying what happened and who stopped it (if anyone)."""
 
     # ---------- Guard 1: the commit really exists ----------
     ok, full_commit = run(["git", "rev-parse", "--verify", f"{commit}^{{commit}}"])
     if not ok:
-        return f"REFUSED: {commit} is not a commit in this repository."
+        return blocked("commit exists", f"{commit} is not a commit in this repository.")
 
     # ---------- Guard 2: it changed the shop's code, and ONLY the shop's code ----------
     ok, all_files = run(["git", "show", "--format=", "--name-only", commit])
@@ -48,51 +81,51 @@ def perform_rollback(commit):
     other_files = [path for path in changed_files if not path.startswith("victim_app/")]
 
     if not shop_files:
-        return f"REFUSED: {commit} did not change the shop (victim_app), so reverting it would fix nothing."
+        return blocked("only shop files",
+                       f"{commit} did not change the shop (victim_app), so reverting it would fix nothing.")
     if other_files:
-        return (
-            f"REFUSED: {commit} also changed files outside the shop, and a revert would undo those too: "
-            f"{', '.join(other_files)}. A human should revert only the shop part by hand."
-        )
-    
+        return blocked("only shop files",
+                       f"{commit} also changed files outside the shop, and a revert would undo those too: "
+                       f"{', '.join(other_files)}. A human should revert only the shop part by hand.")
+
     # ---------- Guard 3: it hasn't been reverted already ----------
     ok, reverted_by = run(["git", "log", "--format=%h %s", "--grep", f"This reverts commit {full_commit}"])
     if reverted_by:
-        return f"REFUSED: {commit} was already reverted by: {reverted_by}"
+        return blocked("not already reverted", f"{commit} was already reverted by: {reverted_by}")
 
     # ---------- Guard 4: no uncommitted changes ----------
     ok, uncommitted = run(["git", "status", "--porcelain"])
     if uncommitted:
-        return f"REFUSED: there are uncommitted changes, so nothing was touched:\n{uncommitted}"
+        return blocked("no uncommitted changes",
+                       f"there are uncommitted changes, so nothing was touched:\n{uncommitted}")
 
-    report = []
+    done = []   # steps that finished, so a failure report shows how far we got
 
     # ---------- Step 1: revert ----------
     ok, output = run(["git", "revert", "--no-edit", commit])
     if not ok:
         run(["git", "revert", "--abort"])   # undo the half-done revert
-        return f"FAILED: git revert {commit} hit a conflict, so nothing was changed.\n{output}"
+        return failed("git revert", "git", f"conflict, so the revert was undone:\n{output}", done)
     ok, revert_commit = run(["git", "rev-parse", "--short", "HEAD"])
-    report.append(f"Reverted {commit} with new commit {revert_commit}.")
+    done.append(f"Reverted {commit} with new commit {revert_commit}")
 
     # ---------- Step 2: push ----------
     ok, output = run(["git", "push"])
     if not ok:
-        report.append(f"FAILED to push, so nothing was deployed:\n{output}")
-        return "\n".join(report)
-    report.append("Pushed to GitHub.")
+        return failed("git push", "git", f"push was rejected, so nothing was deployed:\n{output}", done)
+    done.append("Pushed to GitHub")
 
     # ---------- Step 3: deploy ----------
     ok, output = run([sys.executable, "deploy.py"], VICTIM_APP_DIR)
     if not ok:
-        report.append(f"FAILED to deploy:\n{output[-1000:]}")
-        return "\n".join(report)
-    report.append(f"Deployed {revert_commit}.")
+        return failed("deploy", "deploy script", output[-1000:], done)
+    done.append(f"Deployed {revert_commit}")
 
     # ---------- Step 4: check the shop is healthy ----------
-    if wait_until_healthy():
-        report.append("Health check: ok.")
-    else:
-        report.append("WARNING: health check did not return ok within 60 seconds.")
+    if not wait_until_healthy():
+        return failed("health check", "health check",
+                      "/health did not return ok within 60 seconds. The revert IS deployed, check the shop.",
+                      done)
+    done.append("Health check: ok")
 
-    return "\n".join(report)
+    return succeeded(done)

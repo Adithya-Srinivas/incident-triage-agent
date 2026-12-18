@@ -6,11 +6,13 @@ from typing_extensions import TypedDict
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_anthropic import ChatAnthropic
+from langchain_core.runnables import RunnableConfig   # NEW: lets a node read its thread_id
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
 
 from report import IncidentReport
-from rollback import perform_rollback
+from slack_report import post_report                   # NEW: posts the report to Slack
+from rollback import perform_rollback, to_text
 
 from tools import (
     get_sentry_error,
@@ -35,9 +37,9 @@ class IncidentState(TypedDict):
     # operator.add joins their lists together instead of overwriting.
     findings: Annotated[list[str], operator.add]
     report: IncidentReport | None
+    slack_ts: str | None          # NEW: ID of the Slack message, so later replies go in its thread
     approval: str | None          # "approved" or "rejected", set by a human
-    rollback_result: str | None   # what happened when we rolled back
-
+    rollback_result: dict | None  # outcome, who stopped it, which step, what was done
 
 # ---------- The three investigators (each is a small agent with its own tools) ----------
 
@@ -132,6 +134,26 @@ def coordinator(state: IncidentState):
     return {"report": report}
 
 
+# ---------- NEW Node: post the report to Slack ----------
+
+def post_to_slack(state: IncidentState, config: RunnableConfig):
+    """Post the report to #incidents.
+
+    This is its own node (not inside approval) because approval re-runs from the top
+    on resume. Here it runs once, gets saved in the checkpoint, and never posts twice.
+    """
+    # The thread_id goes on the buttons, so a click knows which paused run to resume.
+    thread_id = config["configurable"]["thread_id"]
+    try:
+        ts = post_report(state["report"], thread_id)
+        print(f"[Slack] report posted (message {ts})")
+        return {"slack_ts": ts}
+    except Exception as error:
+        # Slack being down must not lose the investigation. The report is still saved.
+        print(f"[Slack] could not post: {error}")
+        return {"slack_ts": None}
+
+
 # ---------- Nodes: human approval and rollback ----------
 
 def approval(state: IncidentState):
@@ -163,9 +185,8 @@ def rollback(state: IncidentState):
     commit = state["report"].suspect_commit
     print(f"[Rollback] starting for {commit}")
     result = perform_rollback(commit)
-    print(f"[Rollback] {result}")
+    print(f"[Rollback] {to_text(result)}")   # CHANGED: readable text instead of a raw dictionary
     return {"rollback_result": result}
-
 
 # ---------- Routing ----------
 
@@ -186,15 +207,18 @@ def after_approval(state: IncidentState):
 
 # ---------- Build the graph ----------
 
-def build_graph(checkpointer):
+def build_graph(checkpointer, for_eval=False):
+    """Build the incident graph.
+
+    for_eval=True stops right after the report: no Slack post, no approval pause, no rollback.
+    Evals only score the diagnosis, and must never post to Slack or touch git.
+    """
     builder = StateGraph(IncidentState)
 
     builder.add_node("errors_investigator", errors_investigator)
     builder.add_node("traffic_investigator", traffic_investigator)
     builder.add_node("changes_investigator", changes_investigator)
     builder.add_node("coordinator", coordinator)
-    builder.add_node("approval", approval)
-    builder.add_node("rollback", rollback)
 
     # Fan out: START goes to all three investigators at once.
     builder.add_edge(START, "errors_investigator")
@@ -206,8 +230,20 @@ def build_graph(checkpointer):
     builder.add_edge("traffic_investigator", "coordinator")
     builder.add_edge("changes_investigator", "coordinator")
 
-    # After the report: ask a human, or finish.
-    builder.add_conditional_edges("coordinator", after_coordinator, ["approval", END])
+    if for_eval:
+        # Eval mode: the report is the end.
+        builder.add_edge("coordinator", END)
+        return builder.compile(checkpointer=checkpointer)
+
+    builder.add_node("post_to_slack", post_to_slack)
+    builder.add_node("approval", approval)
+    builder.add_node("rollback", rollback)
+
+    # Every report goes to Slack first (with or without buttons).
+    builder.add_edge("coordinator", "post_to_slack")
+
+    # After posting: ask a human, or finish.
+    builder.add_conditional_edges("post_to_slack", after_coordinator, ["approval", END])
 
     # After the human answers: roll back, or finish.
     builder.add_conditional_edges("approval", after_approval, ["rollback", END])
@@ -241,7 +277,7 @@ if __name__ == "__main__":
         ALERT = (FIXTURE_DIR / "alert.txt").read_text(encoding="utf-8")
         print(f"Incident: {FIXTURE_NAME}   (thread {thread_id})")
 
-        start_state = {"alert": ALERT, "findings": [], "report": None,
+        start_state = {"alert": ALERT, "findings": [], "report": None, "slack_ts": None,  # NEW
                        "approval": None, "rollback_result": None}
         result = graph.invoke(start_state, config=config, version="v2")
 
@@ -253,7 +289,7 @@ if __name__ == "__main__":
             question = result.interrupts[0].value["question"]
             print("\n========== PAUSED: saved in Postgres, waiting for a human ==========")
             print(question)
-            print("You can close this window. To decide later, run ONE of:")
+            print("Approve or reject in Slack (next task), or from here:")   # NEW wording
             print(f"  python graph_agent.py resume {thread_id} yes")
             print(f"  python graph_agent.py resume {thread_id} no")
         else:
@@ -276,4 +312,5 @@ if __name__ == "__main__":
         # Resume the saved run. The investigation is NOT run again.
         result = graph.invoke(Command(resume=decision), config=config, version="v2")
         print(f"Human decision: {result.value['approval']}")
-        print(f"Rollback result: {result.value['rollback_result']}")
+        if result.value["rollback_result"]:
+            print(to_text(result.value["rollback_result"]))

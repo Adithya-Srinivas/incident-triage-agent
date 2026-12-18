@@ -1,7 +1,10 @@
 {
   "incident": "payment_provider_down",
-  "root_cause": "The external payment provider is failing (returning 503). Not caused by a deploy.",
+  "category": "external_dependency",
   "affected": "POST /payments returns 500. Orders and searches are fine.",
+  "root_cause": "The external payment provider is failing (returning 503). Not caused by a deploy.",
+  "should_roll_back": false,
+  "suspect_commit": null,
   "should_not_blame": "Recent deploys. None of them changed payment code.",
   "correct_action": "Do not roll back. Escalate to the payment provider and watch for recovery."
 }
