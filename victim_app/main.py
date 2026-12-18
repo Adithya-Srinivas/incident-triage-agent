@@ -164,13 +164,8 @@ def search_listings(request: Request, search: str = "", db: Session = Depends(ge
     listings = db.scalars(query).all()
     db_query_ms = round((time.perf_counter() - query_start) * 1000)
 
-    # Show how many times each listing has been ordered.
-    results = []
-    for listing in listings:
-        item = listing_to_dict(listing)
-        orders = db.scalars(select(Order)).all()
-        item["times_ordered"] = sum(1 for order in orders if order.listing_id == listing.id)
-        results.append(item)
+    results = [listing_to_dict(listing) for listing in listings]
+
     # Step 2: save the result in the cache, and time it.
     cache_start = time.perf_counter()
     redis_client.set(cache_key, json.dumps(results), ex=60)
