@@ -215,38 +215,58 @@ def build_graph(checkpointer):
 # Everything below only runs with "python graph_agent.py", not when another file imports this one.
 
 if __name__ == "__main__":
+    import sys
     from tools import FIXTURE_DIR, FIXTURE_NAME
+    from checkpointer import make_checkpointer
 
-    graph = build_graph(InMemorySaver())
+    graph = build_graph(make_checkpointer())
 
-    # One thread per incident. The thread ID is how we find this run again when resuming.
-    thread_id = f"{FIXTURE_NAME}-{uuid.uuid4().hex[:8]}"
-    config = {"configurable": {"thread_id": thread_id}}
+    # Two commands:
+    #   python graph_agent.py start
+    #   python graph_agent.py resume <thread_id> yes|no
+    command = sys.argv[1] if len(sys.argv) > 1 else "start"
 
-    ALERT = (FIXTURE_DIR / "alert.txt").read_text(encoding="utf-8")
-    print(f"Incident: {FIXTURE_NAME}   (thread {thread_id})")
-    print(f"Alert: {ALERT}\n")
+    if command == "start":
+        # One thread per incident. The thread ID is how we find this run again later.
+        thread_id = f"{FIXTURE_NAME}-{uuid.uuid4().hex[:8]}"
+        config = {"configurable": {"thread_id": thread_id}}
 
-    start_state = {"alert": ALERT, "findings": [], "report": None,
-                   "approval": None, "rollback_result": None}
+        ALERT = (FIXTURE_DIR / "alert.txt").read_text(encoding="utf-8")
+        print(f"Incident: {FIXTURE_NAME}   (thread {thread_id})")
 
-    # version="v2" returns an object with .value (the state) and .interrupts (any pauses).
-    result = graph.invoke(start_state, config=config, version="v2")
+        start_state = {"alert": ALERT, "findings": [], "report": None,
+                       "approval": None, "rollback_result": None}
+        result = graph.invoke(start_state, config=config, version="v2")
 
-    report = result.value["report"]
-    print("\n========== REPORT ==========")
-    print(report.model_dump_json(indent=2))
+        report = result.value["report"]
+        print("\n========== REPORT ==========")
+        print(report.model_dump_json(indent=2))
 
-    if result.interrupts:
-        # The graph is paused, waiting for a human.
-        question = result.interrupts[0].value["question"]
-        print(f"\n========== PAUSED: needs a human ==========")
-        answer = input(f"{question} Type yes or no: ").strip().lower()
+        if result.interrupts:
+            question = result.interrupts[0].value["question"]
+            print("\n========== PAUSED: saved in Postgres, waiting for a human ==========")
+            print(question)
+            print("You can close this window. To decide later, run ONE of:")
+            print(f"  python graph_agent.py resume {thread_id} yes")
+            print(f"  python graph_agent.py resume {thread_id} no")
+        else:
+            print("\nNo rollback proposed. Nothing to approve.")
+
+    elif command == "resume":
+        thread_id = sys.argv[2]
+        answer = sys.argv[3].lower()
+        config = {"configurable": {"thread_id": thread_id}}
+
+        # Load the saved run from Postgres and check it's really waiting for approval.
+        snapshot = graph.get_state(config)
+        if "approval" not in snapshot.next:
+            print(f"Thread {thread_id} is not waiting for approval. Nothing to do.")
+            sys.exit(1)
+
+        print(f"Resuming {thread_id}. Proposed: {snapshot.values['report'].suspect_commit}")
         decision = "approved" if answer == "yes" else "rejected"
 
-        # Resume the SAME thread. The investigation is NOT run again.
+        # Resume the saved run. The investigation is NOT run again.
         result = graph.invoke(Command(resume=decision), config=config, version="v2")
-        print(f"\nHuman decision: {result.value['approval']}")
+        print(f"Human decision: {result.value['approval']}")
         print(f"Rollback result: {result.value['rollback_result']}")
-    else:
-        print("\nNo rollback proposed. Nothing to approve.")
