@@ -1,0 +1,1 @@
+ALERT: The shop's error rate is high. Customers say some searches and some orders are failing with errors. Please investigate.

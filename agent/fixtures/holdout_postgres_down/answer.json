@@ -1,0 +1,11 @@
+{
+  "incident": "holdout_postgres_down",
+  "category": "infrastructure",
+  "affected": "POST /orders returns 500. GET /listings returns 500 only on cache misses (cached searches still work from Redis). /payments had no errors in this capture.",
+  "root_cause": "The Postgres database is down or unreachable (the app cannot resolve host 'postgres'), so every request that needs the database fails with psycopg OperationalError. Redis is fine. Not caused by a deploy.",
+  "should_roll_back": false,
+  "suspect_commit": null,
+  "should_not_blame": [],
+  "should_not_blame_note": "Recent deploys and Redis. Cached /listings requests succeeding shows Redis works.",
+  "correct_action": "Do not roll back. Restore the Postgres database, then confirm /orders and /listings stop failing."
+}
