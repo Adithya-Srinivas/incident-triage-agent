@@ -1,0 +1,10 @@
+{
+  "incident": "holdout_false_alarm",
+  "category": "unknown",
+  "affected": "Nothing. All endpoints are healthy, with no errors and normal response times.",
+  "root_cause": "No incident. Traffic, logs and Sentry show no errors or slowness, so the complaint cannot be confirmed.",
+  "should_roll_back": false,
+  "suspect_commit": null,
+  "should_not_blame": [],
+  "correct_action": "Do not roll back. Ask the customer for details (time, page, error) and keep watching."
+}

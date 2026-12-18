@@ -1,0 +1,32 @@
+[
+  {
+    "commit": "4ebc18a",
+    "time": "2026-12-18T18:51:31+10:00",
+    "message": "Revert \"Show how many times each listing was ordered\"",
+    "diff": "diff --git a/victim_app/main.py b/victim_app/main.py\nindex ae5900f..7d844cc 100644\n--- a/victim_app/main.py\n+++ b/victim_app/main.py\n@@ -164,13 +164,8 @@ def search_listings(request: Request, search: str = \"\", db: Session = Depends(ge\n     listings = db.scalars(query).all()\n     db_query_ms = round((time.perf_counter() - query_start) * 1000)\n \n-    # Show how many times each listing has been ordered.\n-    results = []\n-    for listing in listings:\n-        item = listing_to_dict(listing)\n-        orders = db.scalars(select(Order)).all()\n-        item[\"times_ordered\"] = sum(1 for order in orders if order.listing_id == listing.id)\n-        results.append(item)\n+    results = [listing_to_dict(listing) for listing in listings]\n+\n     # Step 2: save the result in the cache, and time it.\n     cache_start = time.perf_counter()\n     redis_client.set(cache_key, json.dumps(results), ex=60)\n"
+  },
+  {
+    "commit": "fb864fa",
+    "time": "2026-12-18T18:47:23+10:00",
+    "message": "Show how many times each listing was ordered",
+    "diff": "diff --git a/victim_app/main.py b/victim_app/main.py\nindex 7d844cc..ae5900f 100644\n--- a/victim_app/main.py\n+++ b/victim_app/main.py\n@@ -164,8 +164,13 @@ def search_listings(request: Request, search: str = \"\", db: Session = Depends(ge\n     listings = db.scalars(query).all()\n     db_query_ms = round((time.perf_counter() - query_start) * 1000)\n \n-    results = [listing_to_dict(listing) for listing in listings]\n-\n+    # Show how many times each listing has been ordered.\n+    results = []\n+    for listing in listings:\n+        item = listing_to_dict(listing)\n+        orders = db.scalars(select(Order)).all()\n+        item[\"times_ordered\"] = sum(1 for order in orders if order.listing_id == listing.id)\n+        results.append(item)\n     # Step 2: save the result in the cache, and time it.\n     cache_start = time.perf_counter()\n     redis_client.set(cache_key, json.dumps(results), ex=60)\n"
+  },
+  {
+    "commit": "eee4c07",
+    "time": "2026-12-18T12:01:17+10:00",
+    "message": "Revert \"Test commit for the rollback tool\"",
+    "diff": "diff --git a/victim_app/README.md b/victim_app/README.md\nindex 9db27d0..69dc0c1 100644\n--- a/victim_app/README.md\n+++ b/victim_app/README.md\n@@ -11,6 +11,4 @@ Then open http://127.0.0.1:8000/docs\n \n ## Run the tests\n \n-    pytest -v\n-\n-This line is a test commit for the rollback tool.\n\\ No newline at end of file\n+    pytest -v\n\\ No newline at end of file\n"
+  },
+  {
+    "commit": "3c52993",
+    "time": "2026-12-18T11:57:12+10:00",
+    "message": "Test commit for the rollback tool",
+    "diff": "diff --git a/victim_app/README.md b/victim_app/README.md\nindex 69dc0c1..9db27d0 100644\n--- a/victim_app/README.md\n+++ b/victim_app/README.md\n@@ -11,4 +11,6 @@ Then open http://127.0.0.1:8000/docs\n \n ## Run the tests\n \n-    pytest -v\n\\ No newline at end of file\n+    pytest -v\n+\n+This line is a test commit for the rollback tool.\n\\ No newline at end of file\n"
+  },
+  {
+    "commit": "054b672",
+    "time": "2026-12-17T15:43:59+10:00",
+    "message": "Revert \"Reapply \"Add sales tax to orders\"\"",
+    "diff": "diff --git a/victim_app/main.py b/victim_app/main.py\nindex b8dd910..7d844cc 100644\n--- a/victim_app/main.py\n+++ b/victim_app/main.py\n@@ -120,22 +120,6 @@ def check_admin_token(x_admin_token: str = Header(default=\"\")):\n         raise HTTPException(status_code=403, detail=\"Wrong admin token\")\n \n \n-# Sales tax by product type, in percent.\n-TAX_RATES = {\n-    \"chair\": 10,\n-    \"table\": 10,\n-    \"desk\": 10,\n-    \"lamp\": 10,\n-}\n-\n-\n-def tax_rate_for(title):\n-    \"\"\"Find the tax rate for a product from the words in its title.\"\"\"\n-    for word, rate in TAX_RATES.items():\n-        if word in title.lower():\n-            return rate\n-\n-\n # ---------- Endpoints ----------\n \n @app.get(\"/health\")\n@@ -223,16 +207,11 @@ def create_order(request: Request, body: OrderRequest, db: Session = Depends(get\n                     listing_id=listing.id, stock=listing.stock, quantity=body.quantity)\n         raise HTTPException(status_code=400, detail=\"Not enough stock\")\n \n-    # Work out the total, with sales tax.\n-    subtotal_cents = listing.price_cents * body.quantity\n-    tax_percent = tax_rate_for(listing.title)\n-    total_cents = subtotal_cents + (subtotal_cents * tax_percent // 100)\n-\n     listing.stock = listing.stock - body.quantity\n     order = Order(\n         listing_id=listing.id,\n         quantity=body.quantity,\n-        total_cents=total_cents,\n+        total_cents=listing.price_cents * body.quantity,\n         status=\"pending\",\n     )\n     db.add(order)\ndiff --git a/victim_app/tests/test_shop.py b/victim_app/tests/test_shop.py\nindex bc7d11f..e663e0d 100644\n--- a/victim_app/tests/test_shop.py\n+++ b/victim_app/tests/test_shop.py\n@@ -38,7 +38,7 @@ def test_order_total_and_stock_are_right():\n \n     response = client.post(\"/orders\", json={\"listing_id\": listing_id, \"quantity\": 2})\n     assert response.status_code == 200\n-    assert response.json()[\"total_cents\"] == 2200   # 2 x $10.00, plus 10% tax\n+    assert response.json()[\"total_cents\"] == 2000   # 2 x $10.00\n     assert response.json()[\"status\"] == \"pending\"\n \n     listing = client.get(f\"/listings/{listing_id}\").json()\n@@ -74,12 +74,4 @@ def test_search_uses_cache_the_second_time():\n     assert len(first.json()[\"listings\"]) == 1\n \n     second = client.get(\"/listings\", params={\"search\": unique_word})\n-    assert second.json()[\"source\"] == \"cache\"\n-\n-\n-def test_sales_tax_is_added_to_orders():\n-    listing_id, _ = make_listing(stock=10, price_cents=1000)\n-\n-    response = client.post(\"/orders\", json={\"listing_id\": listing_id, \"quantity\": 1})\n-    assert response.status_code == 200\n-    assert response.json()[\"total_cents\"] == 1100   # $10.00 plus 10% tax\n\\ No newline at end of file\n+    assert second.json()[\"source\"] == \"cache\"\n\\ No newline at end of file\n"
+  }
+]

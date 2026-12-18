@@ -1,0 +1,20 @@
+{"time": "2026-12-13T01:45:05.687013+00:00", "commit": "e2e8956", "message": "Run the app in Docker with a deploy script"}
+{"time": "2026-12-13T10:27:22.149890+00:00", "commit": "4220835", "message": "Print container logs without buffering"}
+{"time": "2026-12-13T10:30:19.060698+00:00", "commit": "14c8502", "message": "Turn off uvicorn access log, JSON request logs cover it"}
+{"time": "2026-12-13T10:58:16.933277+00:00", "commit": "dd05834", "message": "Add bulk discount for orders of 3 or more items"}
+{"time": "2026-12-13T11:07:58.498147+00:00", "commit": "b9f9bdb", "message": "Ignore deploys.log"}
+{"time": "2026-12-13T11:11:00.096889+00:00", "commit": "fc5e1a5", "message": "Revert \"Add bulk discount for orders of 3 or more items\""}
+{"time": "2026-12-16T09:20:43.180763+00:00", "commit": "9290732", "message": "Add Sentry tool and keep release label on restart"}
+{"time": "2026-12-16T09:23:03.022122+00:00", "commit": "7023975", "message": "Bake release into image, not container environment"}
+{"time": "2026-12-17T02:32:41.527286+00:00", "commit": "9e24204", "message": "Add read_code tool, capture code snapshots, slow_payments fixture"}
+{"time": "2026-12-17T03:07:48.497387+00:00", "commit": "a252ac5", "message": "Log how long the search query and cache write take"}
+{"time": "2026-12-17T04:52:28.976014+00:00", "commit": "2c0fc36", "message": "Add sales tax to orders"}
+{"time": "2026-12-17T04:55:35.302501+00:00", "commit": "ec2a736", "message": "Add a README for the shop"}
+{"time": "2026-12-17T05:00:25.155366+00:00", "commit": "4061493", "message": "Capture bad_deploy fixture"}
+{"time": "2026-12-17T05:37:57.419901+00:00", "commit": "d936a2b", "message": "Deploys record every shop commit they ship", "shop_changes": [{"commit": "d936a2b", "message": "Deploys record every shop commit they ship"}, {"commit": "3428c62", "message": "Reapply \"Add sales tax to orders\""}]}
+{"time": "2026-12-17T05:41:27.909747+00:00", "commit": "ebcd86a", "message": "Document how to run the tests", "shop_changes": [{"commit": "ebcd86a", "message": "Document how to run the tests"}]}
+{"time": "2026-12-17T05:44:25.334730+00:00", "commit": "054b672", "message": "Revert \"Reapply \"Add sales tax to orders\"\"", "shop_changes": [{"commit": "054b672", "message": "Revert \"Reapply \"Add sales tax to orders\"\""}]}
+{"time": "2026-12-18T01:58:01.412583+00:00", "commit": "3c52993", "message": "Test commit for the rollback tool", "shop_changes": [{"commit": "3c52993", "message": "Test commit for the rollback tool"}]}
+{"time": "2026-12-18T02:01:24.459993+00:00", "commit": "eee4c07", "message": "Revert \"Test commit for the rollback tool\"", "shop_changes": [{"commit": "eee4c07", "message": "Revert \"Test commit for the rollback tool\""}]}
+{"time": "2026-12-18T08:48:18.683939+00:00", "commit": "fb864fa", "message": "Show how many times each listing was ordered", "shop_changes": [{"commit": "fb864fa", "message": "Show how many times each listing was ordered"}]}
+{"time": "2026-12-18T08:52:04.164520+00:00", "commit": "4ebc18a", "message": "Revert \"Show how many times each listing was ordered\"", "shop_changes": [{"commit": "4ebc18a", "message": "Revert \"Show how many times each listing was ordered\""}]}

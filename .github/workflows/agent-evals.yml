@@ -1,0 +1,33 @@
+name: Agent evals
+
+on:
+  push:
+    paths:
+      - "agent/**"            # only when the agent changes
+  workflow_dispatch:          # adds a "Run workflow" button in GitHub
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent
+
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+      LANGSMITH_TRACING: "true"
+      LANGSMITH_PROJECT: incident-triage-agent
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Run evals (each incident once)
+        run: python run_evals.py 1

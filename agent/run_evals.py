@@ -143,13 +143,18 @@ EVALUATORS = [
 
 
 if __name__ == "__main__":
+    # python run_evals.py 3            -> tuned set, 3 runs each
+    # python run_evals.py 3 holdout    -> unseen holdout set, 3 runs each
     repetitions = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+    use_holdout = len(sys.argv) > 2 and sys.argv[2] == "holdout"
+    dataset = "incident-triage-holdout" if use_holdout else DATASET_NAME
+    prefix = "holdout" if use_holdout else "triage-with-judge"
 
     results = evaluate(
         run_agent,
-        data=DATASET_NAME,
+        data=dataset,
         evaluators=EVALUATORS,
-        experiment_prefix="triage-with-judge",
+        experiment_prefix=prefix,
         description="Haiku investigators + Sonnet coordinator. Code checks + Opus reasoning judge.",
         metadata={
             "investigator_model": "claude-haiku-5-5",
@@ -165,9 +170,13 @@ if __name__ == "__main__":
     totals = {}
     for row in results:
         fixture = row["example"].inputs["fixture"]
-        scores = {r.key: r.score for r in row["evaluation_results"]["results"]}
-        failed = [key for key, score in scores.items() if not score]
-        print(f"{fixture:25} {'PASS' if not failed else 'FAIL: ' + ', '.join(failed)}")
+        evals = row["evaluation_results"]["results"]
+        scores = {r.key: r.score for r in evals}
+        failed = [r for r in evals if not r.score]
+        print(f"{fixture:25} {'PASS' if not failed else 'FAIL: ' + ', '.join(r.key for r in failed)}")
+        for r in failed:
+            if r.comment:
+                print(f"    {r.key}: {r.comment}")    # the judge's reason, right in the terminal
         for key, score in scores.items():
             passed, count = totals.get(key, (0, 0))
             totals[key] = (passed + bool(score), count + 1)
@@ -175,3 +184,9 @@ if __name__ == "__main__":
     print()
     for key, (passed, count) in totals.items():
         print(f"{key:28} {passed}/{count}")
+
+    # Exit with an error if any check failed, so GitHub Actions marks the run red.
+    all_passed = all(passed == count for passed, count in totals.values())
+    if not all_passed and not use_holdout:
+        print("\nSome checks failed.")
+        sys.exit(1)
