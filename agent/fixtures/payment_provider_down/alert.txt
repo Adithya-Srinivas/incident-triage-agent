@@ -1,0 +1,2 @@
+ALERT: The shop's error rate is high. Customers say checkout is failing.
+Investigate and find the root cause.

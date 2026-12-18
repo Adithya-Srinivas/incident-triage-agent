@@ -1,3 +1,4 @@
+import uuid
 import operator
 from typing import Annotated
 from typing_extensions import TypedDict
@@ -6,6 +7,8 @@ from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_anthropic import ChatAnthropic
 from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import interrupt, Command
 
 from report import IncidentReport
 
@@ -32,6 +35,8 @@ class IncidentState(TypedDict):
     # operator.add joins their lists together instead of overwriting.
     findings: Annotated[list[str], operator.add]
     report: IncidentReport | None
+    approval: str | None          # "approved" or "rejected", set by a human
+    rollback_result: str | None   # what happened when we rolled back
 
 
 # ---------- The three investigators (each is a small agent with its own tools) ----------
@@ -81,7 +86,7 @@ def ask_investigator(name, agent, alert):
     return f"### {name}\n{final_message.text}"
 
 
-# ---------- Nodes ----------
+# ---------- Nodes: investigation ----------
 
 def errors_investigator(state: IncidentState):
     finding = ask_investigator("Errors investigator", errors_agent, state["alert"])
@@ -127,47 +132,121 @@ def coordinator(state: IncidentState):
     return {"report": report}
 
 
+# ---------- Nodes: human approval and rollback ----------
+
+def approval(state: IncidentState):
+    """Pause the graph and wait for a human to approve or reject the rollback.
+
+    Nothing risky happens in this node. On resume, LangGraph re-runs this node from the top,
+    so any code before interrupt() would run twice.
+    """
+    report = state["report"]
+
+    # interrupt() saves the graph and stops here. The dictionary is what the human sees.
+    # It must be plain data (JSON), so we turn the report into a dictionary.
+    decision = interrupt({
+        "question": f"Roll back commit {report.suspect_commit}?",
+        "report": report.model_dump(),
+    })
+
+    # When resumed, 'decision' is whatever was passed in Command(resume=...).
+    return {"approval": decision}
+
+
+def rollback(state: IncidentState):
+    """Undo the approved commit. NOT REAL YET: Task 3 makes this actually revert and deploy."""
+    commit = state["report"].suspect_commit
+    print(f"[Rollback] (pretend) git revert {commit}, then deploy")
+    return {"rollback_result": f"Pretend rollback of {commit} done"}
+
+
+# ---------- Routing ----------
+
+def after_coordinator(state: IncidentState):
+    """Only ask a human if the report proposes a rollback with a specific commit."""
+    report = state["report"]
+    if report.should_roll_back and report.suspect_commit:
+        return "approval"
+    return END
+
+
+def after_approval(state: IncidentState):
+    """Only roll back if the human said yes."""
+    if state["approval"] == "approved":
+        return "rollback"
+    return END
+
+
 # ---------- Build the graph ----------
-builder = StateGraph(IncidentState)
 
-builder.add_node("errors_investigator", errors_investigator)
-builder.add_node("traffic_investigator", traffic_investigator)
-builder.add_node("changes_investigator", changes_investigator)
-builder.add_node("coordinator", coordinator)
+def build_graph(checkpointer):
+    builder = StateGraph(IncidentState)
 
-# Fan out: START goes to all three investigators at once.
-builder.add_edge(START, "errors_investigator")
-builder.add_edge(START, "traffic_investigator")
-builder.add_edge(START, "changes_investigator")
+    builder.add_node("errors_investigator", errors_investigator)
+    builder.add_node("traffic_investigator", traffic_investigator)
+    builder.add_node("changes_investigator", changes_investigator)
+    builder.add_node("coordinator", coordinator)
+    builder.add_node("approval", approval)
+    builder.add_node("rollback", rollback)
 
-# Fan in: the coordinator runs once, after all three have finished.
-builder.add_edge("errors_investigator", "coordinator")
-builder.add_edge("traffic_investigator", "coordinator")
-builder.add_edge("changes_investigator", "coordinator")
+    # Fan out: START goes to all three investigators at once.
+    builder.add_edge(START, "errors_investigator")
+    builder.add_edge(START, "traffic_investigator")
+    builder.add_edge(START, "changes_investigator")
 
-builder.add_edge("coordinator", END)
+    # Fan in: the coordinator runs once, after all three have finished.
+    builder.add_edge("errors_investigator", "coordinator")
+    builder.add_edge("traffic_investigator", "coordinator")
+    builder.add_edge("changes_investigator", "coordinator")
 
-graph = builder.compile()
+    # After the report: ask a human, or finish.
+    builder.add_conditional_edges("coordinator", after_coordinator, ["approval", END])
+
+    # After the human answers: roll back, or finish.
+    builder.add_conditional_edges("approval", after_approval, ["rollback", END])
+
+    builder.add_edge("rollback", END)
+
+    # The checkpointer is what lets the graph pause and resume later.
+    return builder.compile(checkpointer=checkpointer)
 
 
-# ---------- Run it ----------
-from tools import FIXTURE_DIR, FIXTURE_NAME
+# ---------- Run it from the terminal ----------
+# Everything below only runs with "python graph_agent.py", not when another file imports this one.
 
-# Each fixture has its own alert, like a real page from monitoring.
-ALERT = (FIXTURE_DIR / "alert.txt").read_text(encoding="utf-8")
-print(f"Incident: {FIXTURE_NAME}")
-print(f"Alert: {ALERT}\n")
+if __name__ == "__main__":
+    from tools import FIXTURE_DIR, FIXTURE_NAME
 
-result = graph.invoke({"alert": ALERT, "findings": [], "report": None})
-report = result["report"]
+    graph = build_graph(InMemorySaver())
 
-print("\n========== REPORT (as data) ==========")
-print(report.model_dump_json(indent=2))
+    # One thread per incident. The thread ID is how we find this run again when resuming.
+    thread_id = f"{FIXTURE_NAME}-{uuid.uuid4().hex[:8]}"
+    config = {"configurable": {"thread_id": thread_id}}
 
-# Now CODE can make decisions from the report, no text searching needed.
-print("\n========== WHAT CODE DECIDES ==========")
-print(f"Category: {report.category}")
-if report.should_roll_back:
-    print(f"Proposed action: roll back commit {report.suspect_commit} (needs human approval)")
-else:
-    print("Proposed action: no rollback")
+    ALERT = (FIXTURE_DIR / "alert.txt").read_text(encoding="utf-8")
+    print(f"Incident: {FIXTURE_NAME}   (thread {thread_id})")
+    print(f"Alert: {ALERT}\n")
+
+    start_state = {"alert": ALERT, "findings": [], "report": None,
+                   "approval": None, "rollback_result": None}
+
+    # version="v2" returns an object with .value (the state) and .interrupts (any pauses).
+    result = graph.invoke(start_state, config=config, version="v2")
+
+    report = result.value["report"]
+    print("\n========== REPORT ==========")
+    print(report.model_dump_json(indent=2))
+
+    if result.interrupts:
+        # The graph is paused, waiting for a human.
+        question = result.interrupts[0].value["question"]
+        print(f"\n========== PAUSED: needs a human ==========")
+        answer = input(f"{question} Type yes or no: ").strip().lower()
+        decision = "approved" if answer == "yes" else "rejected"
+
+        # Resume the SAME thread. The investigation is NOT run again.
+        result = graph.invoke(Command(resume=decision), config=config, version="v2")
+        print(f"\nHuman decision: {result.value['approval']}")
+        print(f"Rollback result: {result.value['rollback_result']}")
+    else:
+        print("\nNo rollback proposed. Nothing to approve.")
