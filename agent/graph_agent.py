@@ -7,10 +7,10 @@ from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_anthropic import ChatAnthropic
 from langgraph.graph import StateGraph, START, END
-from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import interrupt, Command
 
 from report import IncidentReport
+from rollback import perform_rollback
 
 from tools import (
     get_sentry_error,
@@ -154,10 +154,17 @@ def approval(state: IncidentState):
 
 
 def rollback(state: IncidentState):
-    """Undo the approved commit. NOT REAL YET: Task 3 makes this actually revert and deploy."""
+    """Revert the approved commit, push, deploy and check health.
+
+    perform_rollback() re-checks everything right now (the commit exists, only touches the shop,
+    isn't already reverted, no uncommitted changes), because a lot can change while a human
+    takes time to approve. It refuses instead of guessing.
+    """
     commit = state["report"].suspect_commit
-    print(f"[Rollback] (pretend) git revert {commit}, then deploy")
-    return {"rollback_result": f"Pretend rollback of {commit} done"}
+    print(f"[Rollback] starting for {commit}")
+    result = perform_rollback(commit)
+    print(f"[Rollback] {result}")
+    return {"rollback_result": result}
 
 
 # ---------- Routing ----------
