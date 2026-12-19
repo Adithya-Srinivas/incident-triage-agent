@@ -156,6 +156,12 @@ resource "aws_ecs_service" "shop" {
   network_configuration {
     subnets          = data.aws_subnets.default.ids
     security_groups  = [aws_security_group.shop.id]
-    assign_public_ip = true   # so it can reach the internet (Sentry), and you can reach it
+    assign_public_ip = true
+  }
+
+  # From now on, GitHub Actions decides which version runs.
+  # Without this, the next "terraform apply" would roll the shop back to the old version.
+  lifecycle {
+    ignore_changes = [task_definition]
   }
 }

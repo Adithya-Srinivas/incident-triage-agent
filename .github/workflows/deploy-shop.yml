@@ -1,0 +1,79 @@
+name: Deploy shop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "victim_app/**"       # only when the shop changes
+  workflow_dispatch:          # "Run workflow" button for manual deploys
+
+# Needed for the OIDC login (no stored AWS keys).
+permissions:
+  id-token: write
+  contents: read
+
+# Never run two deploys at the same time. A new one waits for the running one.
+concurrency:
+  group: deploy-shop
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-southeast-2
+  DEPLOY_ROLE: arn:aws:iam::321345175241:role/incident-triage-github-deploy
+  ECR_REPOSITORY: incident-triage/shop
+  CLUSTER: incident-triage
+  SERVICE: shop
+  TASK_FAMILY: incident-triage-shop
+  CONTAINER: shop
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Swap GitHub's short-lived token for short-lived AWS credentials.
+      - name: Log in to AWS
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Build and push the image
+        id: image
+        run: |
+          TAG=$(git rev-parse --short HEAD)
+          REGISTRY=$(aws sts get-caller-identity --query Account --output text).dkr.ecr.$AWS_REGION.amazonaws.com
+          IMAGE=$REGISTRY/$ECR_REPOSITORY:$TAG
+
+          aws ecr get-login-password | docker login --username AWS --password-stdin $REGISTRY
+          docker build -t $IMAGE --build-arg APP_VERSION=$TAG victim_app
+          docker push $IMAGE
+
+          echo "image=$IMAGE" >> $GITHUB_OUTPUT
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+
+      - name: Save a new task version with the new image
+        id: taskdef
+        run: |
+          # Copy the current recipe
+          aws ecs describe-task-definition --task-definition $TASK_FAMILY --query taskDefinition > current.json
+
+          # Swap the shop's image, and drop the fields AWS fills in itself
+          jq --arg IMAGE "${{ steps.image.outputs.image }}" --arg NAME "$CONTAINER" '
+            .containerDefinitions |= map(if .name == $NAME then .image = $IMAGE else . end)
+            | del(.taskDefinitionArn, .revision, .status, .requiresAttributes,
+                  .compatibilities, .registeredAt, .registeredBy)
+          ' current.json > new.json
+
+          ARN=$(aws ecs register-task-definition --cli-input-json file://new.json \
+                  --query taskDefinition.taskDefinitionArn --output text)
+          echo "arn=$ARN" >> $GITHUB_OUTPUT
+          echo "New task version: $ARN"
+
+      - name: Switch the shop to the new version and wait until healthy
+        run: |
+          aws ecs update-service --cluster $CLUSTER --service $SERVICE \
+            --task-definition ${{ steps.taskdef.outputs.arn }} > /dev/null
+          aws ecs wait services-stable --cluster $CLUSTER --services $SERVICE
+          echo "Deployed ${{ steps.image.outputs.tag }}"
