@@ -1,0 +1,5 @@
+{
+  "containerOverrides": [
+    { "name": "shop", "command": ["python", "seed.py"] }
+  ]
+}

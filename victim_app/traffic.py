@@ -2,7 +2,9 @@ import random
 import time
 import requests
 
-BASE_URL = "http://127.0.0.1:8000"
+import os
+BASE_URL = os.getenv("SHOP_URL", "http://127.0.0.1:8000")   # local by default, cloud if SHOP_URL is set
+
 SEARCH_WORDS = ["chair", "table", "lamp", "desk", "stool", "shelf", "bean", "bed"]
 
 
