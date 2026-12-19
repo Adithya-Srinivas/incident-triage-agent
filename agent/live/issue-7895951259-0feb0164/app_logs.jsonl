@@ -1,0 +1,1 @@
+{"time": "2026-12-19T08:18:22.002236+00:00", "level": "ERROR", "message": "request_failed", "request_id": "87ae8d54", "method": "GET", "path": "/debug/error", "status": 500, "duration_ms": 1}

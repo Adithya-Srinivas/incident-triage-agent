@@ -1,0 +1,4340 @@
+{
+  "id": "e7e02de603b34feaa2f0831737b91e0e",
+  "groupID": "7895951259",
+  "eventID": "e7e02de603b34feaa2f0831737b91e0e",
+  "projectID": "4512586895196160",
+  "size": 73526,
+  "entries": [
+    {
+      "data": {
+        "values": [
+          {
+            "type": "ZeroDivisionError",
+            "value": "division by zero",
+            "mechanism": {
+              "type": "starlette",
+              "handled": false,
+              "exception_id": 0
+            },
+            "threadId": null,
+            "module": null,
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "starlette/applications.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/applications.py",
+                  "module": "starlette.applications",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      91,
+                      ""
+                    ],
+                    [
+                      92,
+                      "    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:"
+                    ],
+                    [
+                      93,
+                      "        scope[\"app\"] = self"
+                    ],
+                    [
+                      94,
+                      "        if self.middleware_stack is None:"
+                    ],
+                    [
+                      95,
+                      "            self.middleware_stack = self.build_middleware_stack()"
+                    ],
+                    [
+                      96,
+                      "        await self.middleware_stack(scope, receive, send)"
+                    ],
+                    [
+                      97,
+                      ""
+                    ],
+                    [
+                      98,
+                      "    def mount(self, path: str, app: ASGIApp, name: str | None = None) -> None:"
+                    ],
+                    [
+                      99,
+                      "        self.router.mount(path, app=app, name=name)  # pragma: no cover"
+                    ],
+                    [
+                      100,
+                      ""
+                    ],
+                    [
+                      101,
+                      "    def host(self, host: str, app: ASGIApp, name: str | None = None) -> None:"
+                    ]
+                  ],
+                  "lineNo": 96,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "receive": "<bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7fcdbe6dd220>>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<fastapi.applications.FastAPI object at 0x7fcdc074ec30>",
+                    "send": "<function SentryAsgiMiddleware._run_app.<locals>._sentry_wrapped_send at 0x7fcdbe6f2700>"
+                  }
+                },
+                {
+                  "filename": "starlette/middleware/errors.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py",
+                  "module": "starlette.middleware.errors",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      181,
+                      "                await response(scope, receive, send)"
+                    ],
+                    [
+                      182,
+                      ""
+                    ],
+                    [
+                      183,
+                      "            # We always continue to raise the exception."
+                    ],
+                    [
+                      184,
+                      "            # This allows servers to log the error, or allows test clients"
+                    ],
+                    [
+                      185,
+                      "            # to optionally raise the error within the test case."
+                    ],
+                    [
+                      186,
+                      "            raise exc"
+                    ],
+                    [
+                      187,
+                      ""
+                    ],
+                    [
+                      188,
+                      "    def format_line(self, index: int, line: str, frame_lineno: int, frame_index: int) -> str:"
+                    ],
+                    [
+                      189,
+                      "        values = {"
+                    ],
+                    [
+                      190,
+                      "            # HTML escape - line could contain < or >"
+                    ],
+                    [
+                      191,
+                      "            \"line\": html.escape(line).replace(\" \", \"&nbsp\"),"
+                    ]
+                  ],
+                  "lineNo": 186,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "_send": "<function ServerErrorMiddleware.__call__.<locals>._send at 0x7fcdbe6f2980>",
+                    "receive": "<bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7fcdbe6dd220>>",
+                    "request": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "response": "<starlette.responses.PlainTextResponse object at 0x7fcdbe6de9c0>",
+                    "response_started": "False",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<starlette.middleware.errors.ServerErrorMiddleware object at 0x7fcdbe632570>",
+                    "send": "<function SentryAsgiMiddleware._run_app.<locals>._sentry_wrapped_send at 0x7fcdbe6f2700>"
+                  }
+                },
+                {
+                  "filename": "starlette/middleware/errors.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py",
+                  "module": "starlette.middleware.errors",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      159,
+                      "            if message[\"type\"] == \"http.response.start\":"
+                    ],
+                    [
+                      160,
+                      "                response_started = True"
+                    ],
+                    [
+                      161,
+                      "            await send(message)"
+                    ],
+                    [
+                      162,
+                      ""
+                    ],
+                    [
+                      163,
+                      "        try:"
+                    ],
+                    [
+                      164,
+                      "            await self.app(scope, receive, _send)"
+                    ],
+                    [
+                      165,
+                      "        except Exception as exc:"
+                    ],
+                    [
+                      166,
+                      "            request = Request(scope)"
+                    ],
+                    [
+                      167,
+                      "            if self.debug:"
+                    ],
+                    [
+                      168,
+                      "                # In debug mode, return traceback responses."
+                    ],
+                    [
+                      169,
+                      "                response = await run_in_threadpool(self.debug_response, request, exc)"
+                    ]
+                  ],
+                  "lineNo": 164,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "_send": "<function ServerErrorMiddleware.__call__.<locals>._send at 0x7fcdbe6f2980>",
+                    "receive": "<bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7fcdbe6dd220>>",
+                    "request": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "response": "<starlette.responses.PlainTextResponse object at 0x7fcdbe6de9c0>",
+                    "response_started": "False",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<starlette.middleware.errors.ServerErrorMiddleware object at 0x7fcdbe632570>",
+                    "send": "<function SentryAsgiMiddleware._run_app.<locals>._sentry_wrapped_send at 0x7fcdbe6f2700>"
+                  }
+                },
+                {
+                  "filename": "fastapi/telemetry/_asgi.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py",
+                  "module": "fastapi.telemetry._asgi",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      159,
+                      "    def __init__(self, app: ASGIApp) -> None:"
+                    ],
+                    [
+                      160,
+                      "        self.app = app"
+                    ],
+                    [
+                      161,
+                      ""
+                    ],
+                    [
+                      162,
+                      "    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:"
+                    ],
+                    [
+                      163,
+                      "        try:"
+                    ],
+                    [
+                      164,
+                      "            await self.app(scope, receive, send)"
+                    ],
+                    [
+                      165,
+                      "        except Exception as exc:"
+                    ],
+                    [
+                      166,
+                      "            _exception(scope=scope, exc=exc)"
+                    ],
+                    [
+                      167,
+                      "            raise"
+                    ],
+                    [
+                      168,
+                      ""
+                    ],
+                    [
+                      169,
+                      ""
+                    ]
+                  ],
+                  "lineNo": 164,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "receive": "<bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7fcdbe6dd220>>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<fastapi.telemetry._asgi.ExceptionTelemetryMiddleware object at 0x7fcdbe632540>",
+                    "send": "<function ServerErrorMiddleware.__call__.<locals>._send at 0x7fcdbe6f2980>"
+                  }
+                },
+                {
+                  "filename": "fastapi/_body_limit.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/_body_limit.py",
+                  "module": "fastapi._body_limit",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      75,
+                      "    def __init__(self, app: ASGIApp, max_body_size: int | None) -> None:"
+                    ],
+                    [
+                      76,
+                      "        self.app = wrap_app_with_body_limit(app, max_body_size)"
+                    ],
+                    [
+                      77,
+                      ""
+                    ],
+                    [
+                      78,
+                      "    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:"
+                    ],
+                    [
+                      79,
+                      "        if MAX_BODY_SIZE_SCOPE_KEY not in scope:"
+                    ],
+                    [
+                      80,
+                      "            await self.app(scope, receive, send)"
+                    ],
+                    [
+                      81,
+                      "            return"
+                    ],
+                    [
+                      82,
+                      ""
+                    ],
+                    [
+                      83,
+                      "        # A mounted app shares the parent's byte counter. Starlette leaves"
+                    ],
+                    [
+                      84,
+                      "        # errors to the parent, but our ServerErrorMiddleware would send a 500"
+                    ],
+                    [
+                      85,
+                      "        # before they got there."
+                    ]
+                  ],
+                  "lineNo": 80,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "receive": "<bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7fcdbe6dd220>>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<fastapi._body_limit.AppBodyLimitMiddleware object at 0x7fcdbe632510>",
+                    "send": "<function ServerErrorMiddleware.__call__.<locals>._send at 0x7fcdbe6f2980>"
+                  }
+                },
+                {
+                  "filename": "starlette/middleware/base.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py",
+                  "module": "starlette.middleware.base",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      198,
+                      "            return response"
+                    ],
+                    [
+                      199,
+                      ""
+                    ],
+                    [
+                      200,
+                      "        send_stream, recv_stream = anyio.create_memory_object_stream[Message]()"
+                    ],
+                    [
+                      201,
+                      "        with recv_stream, send_stream:"
+                    ],
+                    [
+                      202,
+                      "            async with create_collapsing_task_group() as task_group:"
+                    ],
+                    [
+                      203,
+                      "                response = await self.dispatch_func(request, call_next)"
+                    ],
+                    [
+                      204,
+                      "                await response(scope, wrapped_receive, send)"
+                    ],
+                    [
+                      205,
+                      "                response_sent.set()"
+                    ],
+                    [
+                      206,
+                      "                recv_stream.close()"
+                    ],
+                    [
+                      207,
+                      "        if app_exc is not None and not exception_already_raised:"
+                    ],
+                    [
+                      208,
+                      "            raise app_exc"
+                    ]
+                  ],
+                  "lineNo": 203,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "app_exc": "ZeroDivisionError('division by zero')",
+                    "call_next": "<function BaseHTTPMiddleware.__call__.<locals>.call_next at 0x7fcdbe6f2480>",
+                    "exception_already_raised": "True",
+                    "receive": "<bound method RequestResponseCycle.receive of <uvicorn.protocols.http.httptools_impl.RequestResponseCycle object at 0x7fcdbe6dd220>>",
+                    "recv_stream": "MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=0, buffer=deque([]), open_send_channels=0, open_receive_channels=0, waiting_receivers=OrderedDict(), waiting_senders=OrderedDict()), _closed=True, _waiters=None)",
+                    "request": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "response_sent": "<anyio._backends._asyncio.Event object at 0x7fcdbe6fe850>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<starlette.middleware.base.BaseHTTPMiddleware object at 0x7fcdbe632450>",
+                    "send": "<function ServerErrorMiddleware.__call__.<locals>._send at 0x7fcdbe6f2980>"
+                  }
+                },
+                {
+                  "filename": "main.py",
+                  "absPath": "/app/main.py",
+                  "module": "main",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "log_requests",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      45,
+                      "    sentry_sdk.set_tag(\"request_id\", request_id)"
+                    ],
+                    [
+                      46,
+                      "    sentry_sdk.set_attribute(\"request_id\", request_id)"
+                    ],
+                    [
+                      47,
+                      ""
+                    ],
+                    [
+                      48,
+                      "    start = time.perf_counter()"
+                    ],
+                    [
+                      49,
+                      "    try:"
+                    ],
+                    [
+                      50,
+                      "        response = await call_next(request)"
+                    ],
+                    [
+                      51,
+                      "    except Exception:"
+                    ],
+                    [
+                      52,
+                      "        duration_ms = round((time.perf_counter() - start) * 1000)"
+                    ],
+                    [
+                      53,
+                      "        log_error("
+                    ],
+                    [
+                      54,
+                      "            \"request_failed\","
+                    ],
+                    [
+                      55,
+                      "            request_id=request_id,"
+                    ]
+                  ],
+                  "lineNo": 50,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": true,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "call_next": "<function BaseHTTPMiddleware.__call__.<locals>.call_next at 0x7fcdbe6f2480>",
+                    "duration_ms": "1",
+                    "request": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "request_id": "'87ae8d54'",
+                    "start": "10587.597639589"
+                  }
+                },
+                {
+                  "filename": "starlette/middleware/base.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py",
+                  "module": "starlette.middleware.base",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "call_next",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      174,
+                      "                    # reraising here."
+                    ],
+                    [
+                      175,
+                      "                    # If exception has no cause but has context set then the context is"
+                    ],
+                    [
+                      176,
+                      "                    # propagated as a cause with the reraise. This is necessary in order"
+                    ],
+                    [
+                      177,
+                      "                    # to prevent `anyio.EndOfStream` from polluting the exception"
+                    ],
+                    [
+                      178,
+                      "                    # context."
+                    ],
+                    [
+                      179,
+                      "                    raise app_exc from app_exc.__cause__ or app_exc.__context__"
+                    ],
+                    [
+                      180,
+                      "                raise RuntimeError(\"No response returned.\")"
+                    ],
+                    [
+                      181,
+                      ""
+                    ],
+                    [
+                      182,
+                      "            assert message[\"type\"] == \"http.response.start\""
+                    ],
+                    [
+                      183,
+                      ""
+                    ],
+                    [
+                      184,
+                      "            async def body_stream() -> BodyStreamGenerator:"
+                    ]
+                  ],
+                  "lineNo": 179,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "app_exc": "ZeroDivisionError('division by zero')",
+                    "coro": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro at 0x7fcdbe6f3560>",
+                    "exception_already_raised": "True",
+                    "info": "None",
+                    "receive_or_disconnect": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "recv_stream": "MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=0, buffer=deque([]), open_send_channels=0, open_receive_channels=0, waiting_receivers=OrderedDict(), waiting_senders=OrderedDict()), _closed=True, _waiters=None)",
+                    "request": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "response_sent": "<anyio._backends._asyncio.Event object at 0x7fcdbe6fe850>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "send_no_error": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x7fcdbe6f3740>"
+                  }
+                },
+                {
+                  "filename": "starlette/middleware/base.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py",
+                  "module": "starlette.middleware.base",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "coro",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      144,
+                      "            async def coro() -> None:"
+                    ],
+                    [
+                      145,
+                      "                nonlocal app_exc"
+                    ],
+                    [
+                      146,
+                      ""
+                    ],
+                    [
+                      147,
+                      "                with send_stream:"
+                    ],
+                    [
+                      148,
+                      "                    try:"
+                    ],
+                    [
+                      149,
+                      "                        await self.app(scope, receive_or_disconnect, send_no_error)"
+                    ],
+                    [
+                      150,
+                      "                    except Exception as exc:"
+                    ],
+                    [
+                      151,
+                      "                        app_exc = exc"
+                    ],
+                    [
+                      152,
+                      ""
+                    ],
+                    [
+                      153,
+                      "            task_group.start_soon(coro)"
+                    ],
+                    [
+                      154,
+                      ""
+                    ]
+                  ],
+                  "lineNo": 149,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "app_exc": "ZeroDivisionError('division by zero')",
+                    "receive_or_disconnect": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<starlette.middleware.base.BaseHTTPMiddleware object at 0x7fcdbe632450>",
+                    "send_no_error": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x7fcdbe6f3740>",
+                    "send_stream": "MemoryObjectSendStream(_state=_MemoryObjectStreamState(max_buffer_size=0, buffer=deque([]), open_send_channels=0, open_receive_channels=0, waiting_receivers=OrderedDict(), waiting_senders=OrderedDict()), _closed=True, _waiters=None)"
+                  }
+                },
+                {
+                  "filename": "starlette/middleware/exceptions.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py",
+                  "module": "starlette.middleware.exceptions",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      58,
+                      "        if scope[\"type\"] == \"http\":"
+                    ],
+                    [
+                      59,
+                      "            conn = Request(scope, receive, send)"
+                    ],
+                    [
+                      60,
+                      "        else:"
+                    ],
+                    [
+                      61,
+                      "            conn = WebSocket(scope, receive, send)"
+                    ],
+                    [
+                      62,
+                      ""
+                    ],
+                    [
+                      63,
+                      "        await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)"
+                    ],
+                    [
+                      64,
+                      ""
+                    ],
+                    [
+                      65,
+                      "    async def http_exception(self, request: Request, exc: Exception) -> Response:"
+                    ],
+                    [
+                      66,
+                      "        assert isinstance(exc, HTTPException)"
+                    ],
+                    [
+                      67,
+                      "        if exc.status_code in {204, 304}:"
+                    ],
+                    [
+                      68,
+                      "            return Response(status_code=exc.status_code, headers=exc.headers)"
+                    ]
+                  ],
+                  "lineNo": 63,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "conn": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<starlette.middleware.exceptions.ExceptionMiddleware object at 0x7fcdbe632420>",
+                    "send": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.send_no_error at 0x7fcdbe6f3740>"
+                  }
+                },
+                {
+                  "filename": "starlette/_exception_handler.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py",
+                  "module": "starlette._exception_handler",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "wrapped_app",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      48,
+                      ""
+                    ],
+                    [
+                      49,
+                      "            if handler is None:"
+                    ],
+                    [
+                      50,
+                      "                handler = _lookup_exception_handler(exception_handlers, exc)"
+                    ],
+                    [
+                      51,
+                      ""
+                    ],
+                    [
+                      52,
+                      "            if handler is None:"
+                    ],
+                    [
+                      53,
+                      "                raise exc"
+                    ],
+                    [
+                      54,
+                      ""
+                    ],
+                    [
+                      55,
+                      "            if response_started:"
+                    ],
+                    [
+                      56,
+                      "                raise RuntimeError(\"Caught handled exception, but response already started.\") from exc"
+                    ],
+                    [
+                      57,
+                      ""
+                    ],
+                    [
+                      58,
+                      "            if is_async_callable(handler):"
+                    ]
+                  ],
+                  "lineNo": 53,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "app": "<fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x7fcdbe6323f0>",
+                    "conn": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "exception_handlers": {
+                      "<class 'fastapi.exceptions.RequestValidationError'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'fastapi.exceptions.WebSocketRequestValidationError'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'starlette.exceptions.HTTPException'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'starlette.exceptions.WebSocketException'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>"
+                    },
+                    "handler": "None",
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "response_started": "False",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "..."
+                      }
+                    }
+                  }
+                },
+                {
+                  "filename": "starlette/_exception_handler.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py",
+                  "module": "starlette._exception_handler",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "wrapped_app",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      37,
+                      "            if message[\"type\"] == \"http.response.start\":"
+                    ],
+                    [
+                      38,
+                      "                response_started = True"
+                    ],
+                    [
+                      39,
+                      "            await send(message)"
+                    ],
+                    [
+                      40,
+                      ""
+                    ],
+                    [
+                      41,
+                      "        try:"
+                    ],
+                    [
+                      42,
+                      "            await app(scope, receive, sender)"
+                    ],
+                    [
+                      43,
+                      "        except Exception as exc:"
+                    ],
+                    [
+                      44,
+                      "            handler = None"
+                    ],
+                    [
+                      45,
+                      ""
+                    ],
+                    [
+                      46,
+                      "            if isinstance(exc, HTTPException):"
+                    ],
+                    [
+                      47,
+                      "                handler = status_handlers.get(exc.status_code)"
+                    ]
+                  ],
+                  "lineNo": 42,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "app": "<fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x7fcdbe6323f0>",
+                    "conn": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "exception_handlers": {
+                      "<class 'fastapi.exceptions.RequestValidationError'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'fastapi.exceptions.WebSocketRequestValidationError'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'starlette.exceptions.HTTPException'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'starlette.exceptions.WebSocketException'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>"
+                    },
+                    "handler": "None",
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "response_started": "False",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "..."
+                      }
+                    }
+                  }
+                },
+                {
+                  "filename": "fastapi/middleware/asyncexitstack.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py",
+                  "module": "fastapi.middleware.asyncexitstack",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      13,
+                      "        self.context_name = context_name"
+                    ],
+                    [
+                      14,
+                      ""
+                    ],
+                    [
+                      15,
+                      "    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:"
+                    ],
+                    [
+                      16,
+                      "        async with AsyncExitStack() as stack:"
+                    ],
+                    [
+                      17,
+                      "            scope[self.context_name] = stack"
+                    ],
+                    [
+                      18,
+                      "            await self.app(scope, receive, send)"
+                    ]
+                  ],
+                  "lineNo": 18,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x7fcdbe6323f0>",
+                    "send": "<function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7fcdbe6f39c0>",
+                    "stack": "<contextlib.AsyncExitStack object at 0x7fcdbe6ded20>"
+                  }
+                },
+                {
+                  "filename": "starlette/routing.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/routing.py",
+                  "module": "starlette.routing",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "__call__",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      678,
+                      ""
+                    ],
+                    [
+                      679,
+                      "    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:"
+                    ],
+                    [
+                      680,
+                      "        \"\"\""
+                    ],
+                    [
+                      681,
+                      "        The main entry point to the Router class."
+                    ],
+                    [
+                      682,
+                      "        \"\"\""
+                    ],
+                    [
+                      683,
+                      "        await self.middleware_stack(scope, receive, send)"
+                    ],
+                    [
+                      684,
+                      ""
+                    ],
+                    [
+                      685,
+                      "    async def app(self, scope: Scope, receive: Receive, send: Send) -> None:"
+                    ],
+                    [
+                      686,
+                      "        assert scope[\"type\"] in (\"http\", \"websocket\", \"lifespan\")"
+                    ],
+                    [
+                      687,
+                      ""
+                    ],
+                    [
+                      688,
+                      "        if \"router\" not in scope:"
+                    ]
+                  ],
+                  "lineNo": 683,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<fastapi.routing.APIRouter object at 0x7fcdc0374ce0>",
+                    "send": "<function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7fcdbe6f39c0>"
+                  }
+                },
+                {
+                  "filename": "fastapi/routing.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/routing.py",
+                  "module": "fastapi.routing",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "app",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      2960,
+                      "                _route_selected("
+                    ],
+                    [
+                      2961,
+                      "                    scope=scope,"
+                    ],
+                    [
+                      2962,
+                      "                    path=getattr(route, \"path_format\", None),"
+                    ],
+                    [
+                      2963,
+                      "                    mount=isinstance(route, routing.Mount),"
+                    ],
+                    [
+                      2964,
+                      "                )"
+                    ],
+                    [
+                      2965,
+                      "                await route.handle(scope, receive, send)"
+                    ],
+                    [
+                      2966,
+                      "                return"
+                    ],
+                    [
+                      2967,
+                      "            if match == Match.PARTIAL and partial is None:"
+                    ],
+                    [
+                      2968,
+                      "                partial = (route, child_scope)"
+                    ],
+                    [
+                      2969,
+                      ""
+                    ],
+                    [
+                      2970,
+                      "        if partial is not None:"
+                    ]
+                  ],
+                  "lineNo": 2965,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "child_scope": {
+                      "endpoint": "<function debug_error at 0x7fcdbe96cf40>",
+                      "path_params": {},
+                      "route": "APIRoute(path='/debug/error', name='debug_error', methods=['GET'])"
+                    },
+                    "match": "<Match.FULL: 2>",
+                    "partial": "None",
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "route": "APIRoute(path='/debug/error', name='debug_error', methods=['GET'])",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "<fastapi.routing.APIRouter object at 0x7fcdc0374ce0>",
+                    "send": "<function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7fcdbe6f39c0>"
+                  }
+                },
+                {
+                  "filename": "fastapi/routing.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/routing.py",
+                  "module": "fastapi.routing",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "handle",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      1376,
+                      "                await response(scope, receive, send)"
+                    ],
+                    [
+                      1377,
+                      "                return"
+                    ],
+                    [
+                      1378,
+                      "            assert effective_context.app is not None"
+                    ],
+                    [
+                      1379,
+                      "            await effective_context.app(scope, receive, send)"
+                    ],
+                    [
+                      1380,
+                      "            return"
+                    ],
+                    [
+                      1381,
+                      "        await super().handle(scope, receive, send)"
+                    ],
+                    [
+                      1382,
+                      ""
+                    ],
+                    [
+                      1383,
+                      ""
+                    ],
+                    [
+                      1384,
+                      "@dataclass"
+                    ],
+                    [
+                      1385,
+                      "class _RouterIncludeContext:"
+                    ],
+                    [
+                      1386,
+                      "    included_router: \"APIRouter\""
+                    ]
+                  ],
+                  "lineNo": 1381,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "__class__": "<class 'fastapi.routing.APIRoute'>",
+                    "effective_context": "None",
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "APIRoute(path='/debug/error', name='debug_error', methods=['GET'])",
+                    "send": "<function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7fcdbe6f39c0>"
+                  }
+                },
+                {
+                  "filename": "starlette/routing.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/routing.py",
+                  "module": "starlette.routing",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "handle",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      284,
+                      "                raise HTTPException(status_code=405, headers=headers)"
+                    ],
+                    [
+                      285,
+                      "            else:"
+                    ],
+                    [
+                      286,
+                      "                response = PlainTextResponse(\"Method Not Allowed\", status_code=405, headers=headers)"
+                    ],
+                    [
+                      287,
+                      "            await response(scope, receive, send)"
+                    ],
+                    [
+                      288,
+                      "        else:"
+                    ],
+                    [
+                      289,
+                      "            await self.app(scope, receive, send)"
+                    ],
+                    [
+                      290,
+                      ""
+                    ],
+                    [
+                      291,
+                      "    def __eq__(self, other: Any) -> bool:"
+                    ],
+                    [
+                      292,
+                      "        return ("
+                    ],
+                    [
+                      293,
+                      "            isinstance(other, Route)"
+                    ],
+                    [
+                      294,
+                      "            and self.path == other.path"
+                    ]
+                  ],
+                  "lineNo": 289,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "self": "APIRoute(path='/debug/error', name='debug_error', methods=['GET'])",
+                    "send": "<function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7fcdbe6f39c0>"
+                  }
+                },
+                {
+                  "filename": "fastapi/routing.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/routing.py",
+                  "module": "fastapi.routing",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "app",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      174,
+                      "                    \"and is not raising the exception again. Read more about it in the \""
+                    ],
+                    [
+                      175,
+                      "                    \"docs: https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/#dependencies-with-yield-and-except\""
+                    ],
+                    [
+                      176,
+                      "                )"
+                    ],
+                    [
+                      177,
+                      ""
+                    ],
+                    [
+                      178,
+                      "        # Same as in Starlette"
+                    ],
+                    [
+                      179,
+                      "        await wrap_app_handling_exceptions(app, request)(scope, receive, send)"
+                    ],
+                    [
+                      180,
+                      ""
+                    ],
+                    [
+                      181,
+                      "    return app"
+                    ],
+                    [
+                      182,
+                      ""
+                    ],
+                    [
+                      183,
+                      ""
+                    ],
+                    [
+                      184,
+                      "# Copy of starlette.routing.websocket_session modified to include the"
+                    ]
+                  ],
+                  "lineNo": 179,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "app": "<function request_response.<locals>.app.<locals>.app at 0x7fcdbe6f37e0>",
+                    "f": "<function patch_get_request_handler.<locals>._sentry_get_request_handler.<locals>._sentry_app at 0x7fcdbe96d120>",
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "request": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "send": "<function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7fcdbe6f39c0>"
+                  }
+                },
+                {
+                  "filename": "starlette/_exception_handler.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py",
+                  "module": "starlette._exception_handler",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "wrapped_app",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      48,
+                      ""
+                    ],
+                    [
+                      49,
+                      "            if handler is None:"
+                    ],
+                    [
+                      50,
+                      "                handler = _lookup_exception_handler(exception_handlers, exc)"
+                    ],
+                    [
+                      51,
+                      ""
+                    ],
+                    [
+                      52,
+                      "            if handler is None:"
+                    ],
+                    [
+                      53,
+                      "                raise exc"
+                    ],
+                    [
+                      54,
+                      ""
+                    ],
+                    [
+                      55,
+                      "            if response_started:"
+                    ],
+                    [
+                      56,
+                      "                raise RuntimeError(\"Caught handled exception, but response already started.\") from exc"
+                    ],
+                    [
+                      57,
+                      ""
+                    ],
+                    [
+                      58,
+                      "            if is_async_callable(handler):"
+                    ]
+                  ],
+                  "lineNo": 53,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "app": "<function request_response.<locals>.app.<locals>.app at 0x7fcdbe6f37e0>",
+                    "conn": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "exception_handlers": {
+                      "<class 'fastapi.exceptions.RequestValidationError'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'fastapi.exceptions.WebSocketRequestValidationError'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'starlette.exceptions.HTTPException'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'starlette.exceptions.WebSocketException'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>"
+                    },
+                    "handler": "None",
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "response_started": "False",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      }
+                    }
+                  }
+                },
+                {
+                  "filename": "starlette/_exception_handler.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py",
+                  "module": "starlette._exception_handler",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "wrapped_app",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      37,
+                      "            if message[\"type\"] == \"http.response.start\":"
+                    ],
+                    [
+                      38,
+                      "                response_started = True"
+                    ],
+                    [
+                      39,
+                      "            await send(message)"
+                    ],
+                    [
+                      40,
+                      ""
+                    ],
+                    [
+                      41,
+                      "        try:"
+                    ],
+                    [
+                      42,
+                      "            await app(scope, receive, sender)"
+                    ],
+                    [
+                      43,
+                      "        except Exception as exc:"
+                    ],
+                    [
+                      44,
+                      "            handler = None"
+                    ],
+                    [
+                      45,
+                      ""
+                    ],
+                    [
+                      46,
+                      "            if isinstance(exc, HTTPException):"
+                    ],
+                    [
+                      47,
+                      "                handler = status_handlers.get(exc.status_code)"
+                    ]
+                  ],
+                  "lineNo": 42,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "app": "<function request_response.<locals>.app.<locals>.app at 0x7fcdbe6f37e0>",
+                    "conn": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "exception_handlers": {
+                      "<class 'fastapi.exceptions.RequestValidationError'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'fastapi.exceptions.WebSocketRequestValidationError'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'starlette.exceptions.HTTPException'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>",
+                      "<class 'starlette.exceptions.WebSocketException'>": "<function patch_exception_middleware.<locals>._sentry_middleware_init.<locals>._sentry_patched_exception_handler at 0x7fcdbe63ac00>"
+                    },
+                    "handler": "None",
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "response_started": "False",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      }
+                    }
+                  }
+                },
+                {
+                  "filename": "fastapi/routing.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/routing.py",
+                  "module": "fastapi.routing",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "app",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      160,
+                      "            response_awaited = False"
+                    ],
+                    [
+                      161,
+                      "            async with AsyncExitStack() as request_stack:"
+                    ],
+                    [
+                      162,
+                      "                scope[\"fastapi_inner_astack\"] = request_stack"
+                    ],
+                    [
+                      163,
+                      "                async with AsyncExitStack() as function_stack:"
+                    ],
+                    [
+                      164,
+                      "                    scope[\"fastapi_function_astack\"] = function_stack"
+                    ],
+                    [
+                      165,
+                      "                    response = await f(request)"
+                    ],
+                    [
+                      166,
+                      "                await response(scope, receive, send)"
+                    ],
+                    [
+                      167,
+                      "                # Continues customization"
+                    ],
+                    [
+                      168,
+                      "                response_awaited = True"
+                    ],
+                    [
+                      169,
+                      "            if not response_awaited:"
+                    ],
+                    [
+                      170,
+                      "                raise FastAPIError("
+                    ]
+                  ],
+                  "lineNo": 165,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "f": "<function patch_get_request_handler.<locals>._sentry_get_request_handler.<locals>._sentry_app at 0x7fcdbe96d120>",
+                    "function_stack": "<contextlib.AsyncExitStack object at 0x7fcdbe6def30>",
+                    "receive": "<function BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.receive_or_disconnect at 0x7fcdbe6f36a0>",
+                    "request": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "request_stack": "<contextlib.AsyncExitStack object at 0x7fcdbe6def00>",
+                    "response_awaited": "False",
+                    "scope": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "send": "<function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x7fcdbe6f3a60>"
+                  }
+                },
+                {
+                  "filename": "fastapi/routing.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/routing.py",
+                  "module": "fastapi.routing",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "app",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      764,
+                      "                    status_code=status_code, solved_result=solved_result"
+                    ],
+                    [
+                      765,
+                      "                )"
+                    ],
+                    [
+                      766,
+                      "                response = actual_response_class(content=gen, **response_args)"
+                    ],
+                    [
+                      767,
+                      "                response.headers.raw.extend(solved_result.response.headers.raw)"
+                    ],
+                    [
+                      768,
+                      "            else:"
+                    ],
+                    [
+                      769,
+                      "                raw_response = await run_endpoint_function("
+                    ],
+                    [
+                      770,
+                      "                    dependant=dependant,"
+                    ],
+                    [
+                      771,
+                      "                    values=solved_result.values,"
+                    ],
+                    [
+                      772,
+                      "                    is_coroutine=is_coroutine,"
+                    ],
+                    [
+                      773,
+                      "                )"
+                    ],
+                    [
+                      774,
+                      "                if isinstance(raw_response, Response):"
+                    ]
+                  ],
+                  "lineNo": 769,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "_serialize_data": "<function get_request_handler.<locals>.app.<locals>._serialize_data at 0x7fcdbe6f3ce0>",
+                    "async_exit_stack": "<contextlib.AsyncExitStack object at 0x7fcdbe6def00>",
+                    "body": "PydanticUndefined",
+                    "errors": [],
+                    "file_stack": "<contextlib.AsyncExitStack object at 0x7fcdbe6ded20>",
+                    "mount_path": "''",
+                    "request": {
+                      "asgi": {
+                        "spec_version": "'2.3'",
+                        "version": "'3.0'"
+                      },
+                      "client": [
+                        "'118.210.96.82'",
+                        "58831"
+                      ],
+                      "headers": [
+                        [
+                          "b'host'",
+                          "b'16.179.151.45:8000'"
+                        ],
+                        [
+                          "b'connection'",
+                          "b'keep-alive'"
+                        ],
+                        [
+                          "b'upgrade-insecure-requests'",
+                          "b'1'"
+                        ],
+                        [
+                          "b'user-agent'",
+                          "b'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'"
+                        ],
+                        [
+                          "b'accept'",
+                          "b'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'"
+                        ],
+                        [
+                          "b'accept-encoding'",
+                          "b'gzip, deflate'"
+                        ],
+                        [
+                          "b'accept-language'",
+                          "b'en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7'"
+                        ]
+                      ],
+                      "http_version": "'1.1'",
+                      "method": "'GET'",
+                      "root_path": "''",
+                      "scheme": "'http'",
+                      "server": [
+                        "'172.31.22.33'",
+                        "8000"
+                      ],
+                      "state": {
+                        "request_id": "'87ae8d54'"
+                      },
+                      "type": "'http'"
+                    },
+                    "response": "None",
+                    "solved_result": "SolvedDependency(values={}, errors=[], background_tasks=None, response=<starlette.responses.Response object at 0x7fcdbe6df1d0>, dependency_cache={})",
+                    "telemetry_data": "None"
+                  }
+                },
+                {
+                  "filename": "fastapi/routing.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/routing.py",
+                  "module": "fastapi.routing",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "run_endpoint_function",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      385,
+                      ""
+                    ],
+                    [
+                      386,
+                      "    if is_coroutine:"
+                    ],
+                    [
+                      387,
+                      "        with _operation(name=\"endpoint\", function=dependant.call):"
+                    ],
+                    [
+                      388,
+                      "            return await dependant.call(**values)"
+                    ],
+                    [
+                      389,
+                      "    else:"
+                    ],
+                    [
+                      390,
+                      "        return await run_in_threadpool("
+                    ],
+                    [
+                      391,
+                      "            _run_sync_endpoint, function=dependant.call, arguments=values"
+                    ],
+                    [
+                      392,
+                      "        )"
+                    ],
+                    [
+                      393,
+                      ""
+                    ],
+                    [
+                      394,
+                      ""
+                    ],
+                    [
+                      395,
+                      "def _build_response_args("
+                    ]
+                  ],
+                  "lineNo": 390,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "dependant": "[Filtered]",
+                    "is_coroutine": "False",
+                    "values": {}
+                  }
+                },
+                {
+                  "filename": "starlette/concurrency.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py",
+                  "module": "starlette.concurrency",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "run_in_threadpool",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      29,
+                      "            task_group.start_soon(run, functools.partial(func, **kwargs))"
+                    ],
+                    [
+                      30,
+                      ""
+                    ],
+                    [
+                      31,
+                      ""
+                    ],
+                    [
+                      32,
+                      "async def run_in_threadpool(func: Callable[P, T], *args: P.args, **kwargs: P.kwargs) -> T:"
+                    ],
+                    [
+                      33,
+                      "    func = functools.partial(func, *args, **kwargs)"
+                    ],
+                    [
+                      34,
+                      "    return await anyio.to_thread.run_sync(func)"
+                    ],
+                    [
+                      35,
+                      ""
+                    ],
+                    [
+                      36,
+                      ""
+                    ],
+                    [
+                      37,
+                      "class _StopIteration(Exception):"
+                    ],
+                    [
+                      38,
+                      "    pass"
+                    ],
+                    [
+                      39,
+                      ""
+                    ]
+                  ],
+                  "lineNo": 34,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "args": [],
+                    "func": "functools.partial(<function _run_sync_endpoint at 0x7fcdc2c440e0>, function=<function debug_error at 0x7fcdbe96cfe0>, arguments={})",
+                    "kwargs": {
+                      "arguments": {},
+                      "function": "<function debug_error at 0x7fcdbe96cfe0>"
+                    }
+                  }
+                },
+                {
+                  "filename": "anyio/to_thread.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py",
+                  "module": "anyio.to_thread",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "run_sync",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      60,
+                      "            \"deprecated since AnyIO 4.1.0; use `abandon_on_cancel=` instead\","
+                    ],
+                    [
+                      61,
+                      "            DeprecationWarning,"
+                    ],
+                    [
+                      62,
+                      "            stacklevel=2,"
+                    ],
+                    [
+                      63,
+                      "        )"
+                    ],
+                    [
+                      64,
+                      ""
+                    ],
+                    [
+                      65,
+                      "    return await get_async_backend().run_sync_in_worker_thread("
+                    ],
+                    [
+                      66,
+                      "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter"
+                    ],
+                    [
+                      67,
+                      "    )"
+                    ],
+                    [
+                      68,
+                      ""
+                    ],
+                    [
+                      69,
+                      ""
+                    ],
+                    [
+                      70,
+                      "def current_default_thread_limiter() -> CapacityLimiter:"
+                    ]
+                  ],
+                  "lineNo": 65,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "abandon_on_cancel": "False",
+                    "args": [],
+                    "cancellable": "None",
+                    "func": "functools.partial(<function _run_sync_endpoint at 0x7fcdc2c440e0>, function=<function debug_error at 0x7fcdbe96cfe0>, arguments={})",
+                    "limiter": "None"
+                  }
+                },
+                {
+                  "filename": "anyio/_backends/_asyncio.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py",
+                  "module": "anyio._backends._asyncio",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "run_sync_in_worker_thread",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      2774,
+                      "                    worker_scope = scope"
+                    ],
+                    [
+                      2775,
+                      "                else:"
+                    ],
+                    [
+                      2776,
+                      "                    worker_scope = scope._parent_scope"
+                    ],
+                    [
+                      2777,
+                      ""
+                    ],
+                    [
+                      2778,
+                      "                worker.queue.put_nowait((context, func, args, future, worker_scope))"
+                    ],
+                    [
+                      2779,
+                      "                return await future"
+                    ],
+                    [
+                      2780,
+                      ""
+                    ],
+                    [
+                      2781,
+                      "    @classmethod"
+                    ],
+                    [
+                      2782,
+                      "    def check_cancelled(cls) -> None:"
+                    ],
+                    [
+                      2783,
+                      "        scope: CancelScope | None = threadlocals.current_cancel_scope"
+                    ],
+                    [
+                      2784,
+                      "        while scope is not None:"
+                    ]
+                  ],
+                  "lineNo": 2779,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "abandon_on_cancel": "False",
+                    "args": [],
+                    "cls": "<class 'anyio._backends._asyncio.AsyncIOBackend'>",
+                    "func": "functools.partial(<function _run_sync_endpoint at 0x7fcdc2c440e0>, function=<function debug_error at 0x7fcdbe96cfe0>, arguments={})",
+                    "future": "<Future finished exception=ZeroDivisionError('division by zero')>",
+                    "idle_workers": "deque([<WorkerThread(AnyIO worker thread, started 140521639057088)>])",
+                    "limiter": "None",
+                    "root_task": "<Task pending name='Task-1' coro=<Server.serve() running at /usr/local/lib/python3.12/site-packages/uvicorn/server.py:90> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[_run_until_complete_cb() at /usr/local/lib/python3.12/asyncio/base_events.py:181, <1 more>, WorkerThread.stop()]>",
+                    "scope": "<anyio._backends._asyncio.CancelScope object at 0x7fcdbe6f3b10>",
+                    "workers": [
+                      "<WorkerThread(AnyIO worker thread, started 140521639057088)>"
+                    ]
+                  }
+                },
+                {
+                  "filename": "anyio/_backends/_asyncio.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py",
+                  "module": "anyio._backends._asyncio",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "run",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      1119,
+                      "                result = None"
+                    ],
+                    [
+                      1120,
+                      "                exception: BaseException | None = None"
+                    ],
+                    [
+                      1121,
+                      "                if not future.cancelled():"
+                    ],
+                    [
+                      1122,
+                      "                    threadlocals.current_cancel_scope = cancel_scope"
+                    ],
+                    [
+                      1123,
+                      "                    try:"
+                    ],
+                    [
+                      1124,
+                      "                        result = context.run(func, *args)"
+                    ],
+                    [
+                      1125,
+                      "                    except BaseException as exc:"
+                    ],
+                    [
+                      1126,
+                      "                        exception = exc"
+                    ],
+                    [
+                      1127,
+                      "                    finally:"
+                    ],
+                    [
+                      1128,
+                      "                        del threadlocals.current_cancel_scope"
+                    ],
+                    [
+                      1129,
+                      ""
+                    ]
+                  ],
+                  "lineNo": 1124,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "self": "<WorkerThread(AnyIO worker thread, started 140521639057088)>"
+                  }
+                },
+                {
+                  "filename": "fastapi/telemetry/_api.py",
+                  "absPath": "/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py",
+                  "module": "fastapi.telemetry._api",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "_run_sync_endpoint",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      246,
+                      ""
+                    ],
+                    [
+                      247,
+                      "def _run_sync_endpoint("
+                    ],
+                    [
+                      248,
+                      "    *, function: Callable[..., Any], arguments: dict[str, Any]"
+                    ],
+                    [
+                      249,
+                      ") -> Any:"
+                    ],
+                    [
+                      250,
+                      "    with _operation(name=\"endpoint\", function=function):"
+                    ],
+                    [
+                      251,
+                      "        return function(**arguments)"
+                    ],
+                    [
+                      252,
+                      ""
+                    ],
+                    [
+                      253,
+                      ""
+                    ],
+                    [
+                      254,
+                      "def _route_selected("
+                    ],
+                    [
+                      255,
+                      "    *, scope: MutableMapping[str, Any], path: str | None, mount: bool = False"
+                    ],
+                    [
+                      256,
+                      ") -> None:"
+                    ]
+                  ],
+                  "lineNo": 251,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": false,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {
+                    "arguments": {},
+                    "function": "<function debug_error at 0x7fcdbe96cfe0>"
+                  }
+                },
+                {
+                  "filename": "main.py",
+                  "absPath": "/app/main.py",
+                  "module": "main",
+                  "package": null,
+                  "platform": null,
+                  "instructionAddr": null,
+                  "symbolAddr": null,
+                  "function": "debug_error",
+                  "rawFunction": null,
+                  "symbol": null,
+                  "context": [
+                    [
+                      293,
+                      "# ---------- Test endpoint ----------"
+                    ],
+                    [
+                      294,
+                      ""
+                    ],
+                    [
+                      295,
+                      "@app.get(\"/debug/error\")"
+                    ],
+                    [
+                      296,
+                      "def debug_error():"
+                    ],
+                    [
+                      297,
+                      "    \"\"\"Crash on purpose, to check that Sentry receives errors.\"\"\""
+                    ],
+                    [
+                      298,
+                      "    result = 1 / 0"
+                    ],
+                    [
+                      299,
+                      "    return {\"result\": result}"
+                    ]
+                  ],
+                  "lineNo": 298,
+                  "colNo": null,
+                  "parentIndex": null,
+                  "sampleCount": null,
+                  "inApp": true,
+                  "trust": null,
+                  "errors": null,
+                  "lock": null,
+                  "fileRevision": null,
+                  "sourceLink": null,
+                  "vars": {}
+                }
+              ],
+              "framesOmitted": null,
+              "registers": null,
+              "hasSystemFrames": true
+            },
+            "rawStacktrace": null,
+            "rawValue": null,
+            "rawModule": null,
+            "rawType": null
+          }
+        ],
+        "hasSystemFrames": true,
+        "excOmitted": null
+      },
+      "type": "exception"
+    },
+    {
+      "data": {
+        "apiTarget": null,
+        "method": "GET",
+        "url": "http://16.179.151.45:8000/debug/error",
+        "query": [],
+        "fragment": null,
+        "data": null,
+        "headers": [
+          [
+            "Accept",
+            "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate"
+          ],
+          [
+            "Accept-Language",
+            "en-AU,en-GB;q=0.9,en-US;q=0.8,en;q=0.7"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Host",
+            "16.179.151.45:8000"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+          ]
+        ],
+        "cookies": [],
+        "env": {
+          "REMOTE_ADDR": "118.210.96.82"
+        },
+        "inferredContentType": null
+      },
+      "type": "request"
+    }
+  ],
+  "dist": null,
+  "message": "",
+  "title": "ZeroDivisionError: division by zero",
+  "location": "main.py",
+  "user": {
+    "id": null,
+    "email": null,
+    "username": null,
+    "ip_address": "118.210.96.82",
+    "name": null,
+    "geo": {
+      "country_code": "AU",
+      "city": "Brisbane",
+      "region": "Australia"
+    },
+    "data": null
+  },
+  "contexts": {
+    "browser": {
+      "browser": "Chrome 158.0.0",
+      "name": "Chrome",
+      "version": "158.0.0",
+      "type": "browser"
+    },
+    "client_os": {
+      "os": "Windows >=10",
+      "name": "Windows",
+      "version": ">=10",
+      "type": "os"
+    },
+    "runtime": {
+      "runtime": "CPython 3.12.16",
+      "name": "CPython",
+      "version": "3.12.16",
+      "build": "3.12.16 (main, Dec 19 2026, 03:02:40) [GCC 14.2.0]",
+      "type": "runtime"
+    },
+    "trace": {
+      "trace_id": "f8c568f78e694365968ea352c960bcd6",
+      "span_id": "ba553b71f24f9158",
+      "op": "http.server",
+      "status": "unknown",
+      "client_sample_rate": 1.0,
+      "origin": "auto.http.starlette",
+      "type": "trace"
+    }
+  },
+  "sdk": {
+    "name": "sentry.python.fastapi",
+    "version": "3.1.0"
+  },
+  "context": {
+    "sys.argv": [
+      "/usr/local/bin/uvicorn",
+      "main:app",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000",
+      "--no-access-log"
+    ]
+  },
+  "packages": {
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "click": "8.5.1",
+    "fastapi": "0.168.0",
+    "h11": "0.16.0",
+    "httptools": "0.9.0",
+    "idna": "3.22",
+    "opentelemetry-api": "1.46.1",
+    "pip": "25.0.1",
+    "psycopg": "3.3.10",
+    "psycopg-binary": "3.3.10",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "python-dotenv": "1.2.4",
+    "pyyaml": "6.0.4",
+    "redis": "8.2.0",
+    "requests": "2.34.2",
+    "sentry-sdk": "3.1.0",
+    "sqlalchemy": "2.1.10",
+    "starlette": "1.10.0",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6",
+    "urllib3": "2.8.0",
+    "uvicorn": "0.56.0",
+    "watchfiles": "1.3.0",
+    "websockets": "17.4"
+  },
+  "type": "error",
+  "metadata": {
+    "filename": "main.py",
+    "function": "debug_error",
+    "in_app_frame_mix": "mixed",
+    "synthetic": false,
+    "type": "ZeroDivisionError",
+    "value": "division by zero"
+  },
+  "tags": [
+    {
+      "key": "browser",
+      "value": "Chrome 158.0.0"
+    },
+    {
+      "key": "browser.name",
+      "value": "Chrome"
+    },
+    {
+      "key": "client_os",
+      "value": "Windows >=10"
+    },
+    {
+      "key": "client_os.name",
+      "value": "Windows"
+    },
+    {
+      "key": "environment",
+      "value": "local"
+    },
+    {
+      "key": "handled",
+      "value": "no"
+    },
+    {
+      "key": "interface_type",
+      "value": "exception"
+    },
+    {
+      "key": "level",
+      "value": "error"
+    },
+    {
+      "key": "mechanism",
+      "value": "starlette"
+    },
+    {
+      "key": "release",
+      "value": "d891d47"
+    },
+    {
+      "key": "request_id",
+      "value": "87ae8d54"
+    },
+    {
+      "key": "runtime",
+      "value": "CPython 3.12.16"
+    },
+    {
+      "key": "runtime.name",
+      "value": "CPython"
+    },
+    {
+      "key": "server_name",
+      "value": "ip-172-31-22-33.ap-southeast-2.compute.internal"
+    },
+    {
+      "key": "transaction",
+      "value": "/debug/error"
+    },
+    {
+      "key": "url",
+      "value": "http://16.179.151.45:8000/debug/error"
+    },
+    {
+      "key": "user",
+      "value": "ip:118.210.96.82",
+      "query": "user.ip:\"118.210.96.82\""
+    }
+  ],
+  "platform": "python",
+  "dateReceived": "2026-12-19T08:18:22.329786Z",
+  "errors": [],
+  "occurrence": null,
+  "_meta": {
+    "entries": {
+      "0": {
+        "data": {
+          "values": {
+            "0": {
+              "": null,
+              "type": null,
+              "value": null,
+              "mechanism": null,
+              "threadId": null,
+              "module": null,
+              "stacktrace": {
+                "": null,
+                "frames": {
+                  "10": {
+                    "vars": {
+                      "": {
+                        "len": 10
+                      },
+                      "scope": {
+                        "": {
+                          "len": 10
+                        },
+                        "state": {
+                          "request_id": {
+                            "": {
+                              "rem": [
+                                [
+                                  "!limit",
+                                  "s",
+                                  0,
+                                  3
+                                ]
+                              ],
+                              "len": 10,
+                              "chunks": [
+                                {
+                                  "type": "redaction",
+                                  "text": "...",
+                                  "rule_id": "!limit",
+                                  "remark": "s"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "11": {
+                    "vars": {
+                      "": {
+                        "len": 10
+                      },
+                      "scope": {
+                        "": {
+                          "len": 10
+                        },
+                        "state": {
+                          "request_id": {
+                            "": {
+                              "rem": [
+                                [
+                                  "!limit",
+                                  "s",
+                                  0,
+                                  3
+                                ]
+                              ],
+                              "len": 10,
+                              "chunks": [
+                                {
+                                  "type": "redaction",
+                                  "text": "...",
+                                  "rule_id": "!limit",
+                                  "remark": "s"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "18": {
+                    "vars": {
+                      "": {
+                        "len": 10
+                      },
+                      "scope": {
+                        "": {
+                          "len": 10
+                        }
+                      }
+                    }
+                  },
+                  "19": {
+                    "vars": {
+                      "": {
+                        "len": 10
+                      },
+                      "scope": {
+                        "": {
+                          "len": 10
+                        }
+                      }
+                    }
+                  },
+                  "22": {
+                    "vars": {
+                      "dependant": {
+                        "": {
+                          "rem": [
+                            [
+                              "@password:filter",
+                              "s",
+                              0,
+                              10
+                            ]
+                          ],
+                          "len": 469,
+                          "chunks": [
+                            {
+                              "type": "redaction",
+                              "text": "[Filtered]",
+                              "rule_id": "@password:filter",
+                              "remark": "s"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "framesOmitted": null,
+                "registers": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "message": null,
+    "user": null,
+    "contexts": null,
+    "sdk": null,
+    "context": null,
+    "packages": null,
+    "tags": {}
+  },
+  "crashFile": null,
+  "culprit": "/debug/error",
+  "dateCreated": "2026-12-19T08:18:22.031000Z",
+  "fingerprints": [
+    "bd5f2e0b0439fd0f1ed5800c3ecad209",
+    "9287f33a67d945818e724ab75a891529"
+  ],
+  "groupingConfig": {
+    "enhancements": "KLUv_SAd6QAAkwORuGFsbC1wbGF0Zm9ybXM6MjAyNi0wMS0yMJA#KLUv_SAd6QAAkwORuGFsbC1wbGF0Zm9ybXM6MjAyNi0wMS0yMJA#KLUv_SAd6QAAkwORuGFsbC1wbGF0Zm9ybXM6MjAyNi0wMS0yMJA",
+    "id": "newstyle:2026-01-20"
+  },
+  "release": {
+    "id": 2161679794,
+    "version": "d891d47",
+    "status": "open",
+    "shortVersion": "d891d47",
+    "versionInfo": {
+      "package": null,
+      "version": {
+        "raw": "d891d47"
+      },
+      "description": "d891d47",
+      "buildHash": null
+    },
+    "ref": null,
+    "url": null,
+    "dateReleased": null,
+    "dateCreated": "2026-12-19T05:24:50.486813Z",
+    "data": {},
+    "newGroups": 0,
+    "owner": null,
+    "commitCount": 0,
+    "lastCommit": null,
+    "deployCount": 0,
+    "lastDeploy": null,
+    "authors": [],
+    "projects": [
+      {
+        "id": 4512586895196160,
+        "slug": "incident-triage-agent",
+        "name": "incident-triage-agent",
+        "newGroups": 0,
+        "platform": "python-fastapi",
+        "platforms": [],
+        "hasHealthData": false
+      }
+    ],
+    "firstEvent": "2026-12-19T08:18:22Z",
+    "lastEvent": "2026-12-19T08:18:22Z",
+    "currentProjectMeta": {},
+    "userAgent": null
+  },
+  "userReport": null,
+  "sdkUpdates": [],
+  "resolvedWith": [],
+  "nextEventID": null,
+  "previousEventID": "ea74ce71e754444494eb3aeba8f5cb9b"
+}
