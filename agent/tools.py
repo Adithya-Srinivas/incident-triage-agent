@@ -25,6 +25,15 @@ def set_fixture(name):
     FIXTURE_NAME = name
     FIXTURE_DIR = folder
 
+def set_fixture_dir(path):
+    """Point every tool at any snapshot folder (used for live snapshots in the cloud)."""
+    global FIXTURE_NAME, FIXTURE_DIR
+    folder = Path(path)
+    if not folder.exists():
+        raise ValueError(f"No snapshot folder at {path}")
+    FIXTURE_NAME = folder.name
+    FIXTURE_DIR = folder
+
 # ---------- Helpers ----------
 
 def read_json(file_name):

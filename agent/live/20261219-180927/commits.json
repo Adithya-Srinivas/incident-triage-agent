@@ -1,0 +1,32 @@
+[
+  {
+    "commit": "9848e14",
+    "time": "2026-12-19T14:29:55+10:00",
+    "message": "Seed the cloud shop; traffic.py can target the cloud",
+    "diff": "diff --git a/victim_app/traffic.py b/victim_app/traffic.py\nindex f7e1c26..d420df1 100644\n--- a/victim_app/traffic.py\n+++ b/victim_app/traffic.py\n@@ -2,7 +2,9 @@ import random\n import time\n import requests\n \n-BASE_URL = \"http://127.0.0.1:8000\"\n+import os\n+BASE_URL = os.getenv(\"SHOP_URL\", \"http://127.0.0.1:8000\")   # local by default, cloud if SHOP_URL is set\n+\n SEARCH_WORDS = [\"chair\", \"table\", \"lamp\", \"desk\", \"stool\", \"shelf\", \"bean\", \"bed\"]"
+  },
+  {
+    "commit": "4ebc18a",
+    "time": "2026-12-18T18:51:31+10:00",
+    "message": "Revert \"Show how many times each listing was ordered\"",
+    "diff": "diff --git a/victim_app/main.py b/victim_app/main.py\nindex ae5900f..7d844cc 100644\n--- a/victim_app/main.py\n+++ b/victim_app/main.py\n@@ -164,13 +164,8 @@ def search_listings(request: Request, search: str = \"\", db: Session = Depends(ge\n     listings = db.scalars(query).all()\n     db_query_ms = round((time.perf_counter() - query_start) * 1000)\n \n-    # Show how many times each listing has been ordered.\n-    results = []\n-    for listing in listings:\n-        item = listing_to_dict(listing)\n-        orders = db.scalars(select(Order)).all()\n-        item[\"times_ordered\"] = sum(1 for order in orders if order.listing_id == listing.id)\n-        results.append(item)\n+    results = [listing_to_dict(listing) for listing in listings]\n+\n     # Step 2: save the result in the cache, and time it.\n     cache_start = time.perf_counter()\n     redis_client.set(cache_key, json.dumps(results), ex=60)"
+  },
+  {
+    "commit": "fb864fa",
+    "time": "2026-12-18T18:47:23+10:00",
+    "message": "Show how many times each listing was ordered",
+    "diff": "diff --git a/victim_app/main.py b/victim_app/main.py\nindex 7d844cc..ae5900f 100644\n--- a/victim_app/main.py\n+++ b/victim_app/main.py\n@@ -164,8 +164,13 @@ def search_listings(request: Request, search: str = \"\", db: Session = Depends(ge\n     listings = db.scalars(query).all()\n     db_query_ms = round((time.perf_counter() - query_start) * 1000)\n \n-    results = [listing_to_dict(listing) for listing in listings]\n-\n+    # Show how many times each listing has been ordered.\n+    results = []\n+    for listing in listings:\n+        item = listing_to_dict(listing)\n+        orders = db.scalars(select(Order)).all()\n+        item[\"times_ordered\"] = sum(1 for order in orders if order.listing_id == listing.id)\n+        results.append(item)\n     # Step 2: save the result in the cache, and time it.\n     cache_start = time.perf_counter()\n     redis_client.set(cache_key, json.dumps(results), ex=60)"
+  },
+  {
+    "commit": "eee4c07",
+    "time": "2026-12-18T12:01:17+10:00",
+    "message": "Revert \"Test commit for the rollback tool\"",
+    "diff": "diff --git a/victim_app/README.md b/victim_app/README.md\nindex 9db27d0..69dc0c1 100644\n--- a/victim_app/README.md\n+++ b/victim_app/README.md\n@@ -11,6 +11,4 @@ Then open http://127.0.0.1:8000/docs\n \n ## Run the tests\n \n-    pytest -v\n-\n-This line is a test commit for the rollback tool.\n\\ No newline at end of file\n+    pytest -v\n\\ No newline at end of file"
+  },
+  {
+    "commit": "3c52993",
+    "time": "2026-12-18T11:57:12+10:00",
+    "message": "Test commit for the rollback tool",
+    "diff": "diff --git a/victim_app/README.md b/victim_app/README.md\nindex 69dc0c1..9db27d0 100644\n--- a/victim_app/README.md\n+++ b/victim_app/README.md\n@@ -11,4 +11,6 @@ Then open http://127.0.0.1:8000/docs\n \n ## Run the tests\n \n-    pytest -v\n\\ No newline at end of file\n+    pytest -v\n+\n+This line is a test commit for the rollback tool.\n\\ No newline at end of file"
+  }
+]

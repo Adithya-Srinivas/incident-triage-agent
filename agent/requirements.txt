@@ -8,3 +8,4 @@ python-dotenv
 slack_bolt
 requests
 pydantic
+boto3

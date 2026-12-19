@@ -1,0 +1,2 @@
+{"time": "2026-12-19T13:36:39.695000+10:00", "commit": "ddad9d3", "message": "Terraform: ECR, network, RDS Postgres, secrets", "shop_changes": null}
+{"time": "2026-12-19T15:24:14.882000+10:00", "commit": "d891d47", "message": "Update deploy-shop.yml", "shop_changes": [{"commit": "9848e14", "message": "Seed the cloud shop; traffic.py can target the cloud"}]}
