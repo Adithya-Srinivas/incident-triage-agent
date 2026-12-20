@@ -187,6 +187,17 @@ def get_listing(listing_id: int, db: Session = Depends(get_db)):
     return listing_to_dict(listing)
 
 
+# Shipping fee (in cents) by type of item.
+SHIPPING_FEES = {"chair": 500, "table": 1500, "desk": 1500, "lamp": 300}
+
+
+def shipping_fee_for(title):
+    """The shipping fee for a listing, based on a word in its title."""
+    for word, fee in SHIPPING_FEES.items():
+        if word in title.lower():
+            return fee
+
+
 @app.post("/orders")
 def create_order(request: Request, body: OrderRequest, db: Session = Depends(get_db)):
     request_id = request.state.request_id
@@ -211,7 +222,7 @@ def create_order(request: Request, body: OrderRequest, db: Session = Depends(get
     order = Order(
         listing_id=listing.id,
         quantity=body.quantity,
-        total_cents=listing.price_cents * body.quantity,
+        total_cents=listing.price_cents * body.quantity + shipping_fee_for(listing.title),
         status="pending",
     )
     db.add(order)
