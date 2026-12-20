@@ -24,6 +24,10 @@ variable "langsmith_api_key" {
   type      = string
   sensitive = true
 }
+variable "github_token" {                 # NEW: lets the Slack listener push the revert
+  type      = string
+  sensitive = true
+}
 
 # ---------- Queues ----------
 
@@ -59,6 +63,7 @@ resource "aws_secretsmanager_secret_version" "agent_keys" {
     SLACK_BOT_TOKEN   = var.slack_bot_token
     SLACK_APP_TOKEN   = var.slack_app_token
     LANGSMITH_API_KEY = var.langsmith_api_key
+    GITHUB_TOKEN      = var.github_token      # NEW
   })
 }
 
@@ -120,6 +125,12 @@ resource "aws_iam_role_policy" "agent_task" {
         Action   = ["ecs:DescribeServices"]
         Resource = aws_ecs_service.shop.id
       },
+      {
+        Sid      = "FindShopAddress"                 # NEW: find the shop's IP for the health check
+        Effect   = "Allow"
+        Action   = ["ecs:ListTasks", "ecs:DescribeTasks", "ec2:DescribeNetworkInterfaces"]
+        Resource = "*"   # these don't support narrower resources
+      },
     ]
   })
 }
@@ -144,7 +155,7 @@ locals {
     { name = "SLACK_CHANNEL_ID", value = var.slack_channel_id },
     { name = "LANGSMITH_TRACING", value = "true" },
     { name = "LANGSMITH_PROJECT", value = "incident-triage-agent" },
-    { name = "SNAPSHOTS_DIR", value = "/tmp/snapshots" },   # NEW: a folder the agent user can write to
+    { name = "SNAPSHOTS_DIR", value = "/tmp/snapshots" },
   ]
 
   agent_secrets = [
@@ -154,6 +165,22 @@ locals {
     { name = "SLACK_BOT_TOKEN", valueFrom = "${aws_secretsmanager_secret.agent_keys.arn}:SLACK_BOT_TOKEN::" },
     { name = "SLACK_APP_TOKEN", valueFrom = "${aws_secretsmanager_secret.agent_keys.arn}:SLACK_APP_TOKEN::" },
     { name = "LANGSMITH_API_KEY", valueFrom = "${aws_secretsmanager_secret.agent_keys.arn}:LANGSMITH_API_KEY::" },
+  ]
+
+  # NEW: only the Slack listener performs rollbacks, so only it gets these.
+  rollback_environment = [
+    { name = "ROLLBACK_MODE", value = "cloud" },
+    { name = "REPO_PUSH_URL", value = "https://github.com/${var.github_owner}/${var.github_repo}.git" },
+    { name = "ECS_CLUSTER", value = aws_ecs_cluster.main.name },
+    { name = "ECS_SERVICE", value = aws_ecs_service.shop.name },
+    { name = "GIT_AUTHOR_NAME", value = "Incident Triage Agent" },
+    { name = "GIT_AUTHOR_EMAIL", value = "agent@incident-triage.invalid" },
+    { name = "GIT_COMMITTER_NAME", value = "Incident Triage Agent" },
+    { name = "GIT_COMMITTER_EMAIL", value = "agent@incident-triage.invalid" },
+  ]
+
+  rollback_secrets = [
+    { name = "GITHUB_TOKEN", valueFrom = "${aws_secretsmanager_secret.agent_keys.arn}:GITHUB_TOKEN::" },
   ]
 }
 
@@ -205,7 +232,7 @@ resource "aws_ecs_service" "worker" {
   }
 }
 
-# ---------- Task 2: the Slack listener ----------
+# ---------- Task 2: the Slack listener (also performs approved rollbacks) ----------
 
 resource "aws_ecs_task_definition" "slack" {
   family                   = "incident-triage-slack"
@@ -226,8 +253,8 @@ resource "aws_ecs_task_definition" "slack" {
     image       = local.agent_image
     essential   = true
     command     = ["python", "slack_app.py"]
-    environment = local.agent_environment
-    secrets     = local.agent_secrets
+    environment = concat(local.agent_environment, local.rollback_environment)   # NEW
+    secrets     = concat(local.agent_secrets, local.rollback_secrets)           # NEW
     logConfiguration = {
       logDriver = "awslogs"
       options = {

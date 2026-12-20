@@ -83,7 +83,6 @@ def investigate(issue_id, title, use_local_repo):
     if last_time and time.time() - last_time < DUPLICATE_WINDOW_SECONDS:
         print(f"Issue {issue_id} was investigated recently. Skipping.")
         return
-    recently_seen[issue_id] = time.time()
 
     thread_id = f"issue-{issue_id}-{uuid.uuid4().hex[:8]}"
     print(f"\n=== Investigating Sentry issue {issue_id} (thread {thread_id}) ===")
@@ -106,7 +105,11 @@ def investigate(issue_id, title, use_local_repo):
     print(f"Report: {report.category}, roll back: {report.should_roll_back} {report.suspect_commit or ''}")
     print("Waiting for a human in Slack." if result.interrupts else "No rollback proposed.")
 
+    # Only remember the issue once it was handled. If anything above crashed,
+    # we never get here, so the retry from the queue is not skipped.
+    recently_seen[issue_id] = time.time()
 
+    
 # ---------- The loop (cloud) ----------
 
 def run_forever():
