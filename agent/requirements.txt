@@ -2,7 +2,7 @@ langchain
 langchain-anthropic
 langgraph
 langgraph-checkpoint-postgres
-psycopg[binary]
+psycopg[binary,pool]
 langsmith
 python-dotenv
 slack_bolt

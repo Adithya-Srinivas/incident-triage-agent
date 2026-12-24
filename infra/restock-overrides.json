@@ -1,0 +1,11 @@
+{
+  "containerOverrides": [
+    {
+      "name": "shop",
+      "command": [
+        "python", "-c",
+        "from database import SessionLocal; from models import Listing; db = SessionLocal(); [setattr(listing, 'stock', 100000) for listing in db.query(Listing).all()]; db.commit(); print('restocked')"
+      ]
+    }
+  ]
+}

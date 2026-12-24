@@ -129,7 +129,32 @@ def on_reject(ack, body, client):
 
 
 if __name__ == "__main__":
+    import time
+
+    handler = SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"])
+
+    # ---------- Watchdog ----------
+    # If the Slack connection keeps failing, exit on purpose. ECS then starts a fresh listener.
+    errors = {"count": 0, "first": None}
+
+    def count_error(error):
+        if errors["count"] == 0:
+            errors["first"] = time.time()
+        errors["count"] += 1
+
+    def reset_errors(message):
+        errors["count"] = 0          # any message from Slack = the connection works
+
+    handler.client.on_error_listeners.append(count_error)
+    handler.client.on_message_listeners.append(reset_errors)
+
+    handler.connect()                # connect without blocking, so the loop below can watch it
     print("Listening for Slack button clicks… (Ctrl+C to stop)")
-    # Socket Mode: our PC opens a connection to Slack using the app-level token (xapp-).
-    # No public URL needed.
-    SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"]).start()
+
+    while True:
+        time.sleep(30)
+        broken_for = time.time() - errors["first"] if errors["count"] else 0
+        if errors["count"] >= 5 and broken_for > 120:
+            print(f"Slack connection broken for {int(broken_for)}s ({errors['count']} errors). "
+                  "Exiting so ECS starts a fresh listener.")
+            os._exit(1)              # stop the whole process, including Slack's background threads
