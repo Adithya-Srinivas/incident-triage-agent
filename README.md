@@ -4,7 +4,7 @@ An AI agent that investigates production incidents on its own, explains the root
 
 Built with **LangGraph**, **Claude**, and **AWS** (ECS Fargate, RDS, SQS, API Gateway), deployed with **Terraform** and **GitHub Actions**, and tested with **LangSmith** evals.
 
-[![Demo video](https://img.youtube.com/vi/6brn1KErYgs/hqdefault.jpg)](https://youtu.be/6brn1KErYgs)
+[![Demo video](https://img.youtube.com/vi/SnJduuOij68/hqdefault.jpg)](https://youtu.be/SnJduuOij68)
 
 *2.5-minute demo: I push a buggy change, the agent finds the exact commit, I approve in Slack, and the shop is healthy again about 3 minutes later.*
 
